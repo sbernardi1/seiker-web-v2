@@ -1,0 +1,43 @@
+# Publica la carpeta nueva-web en Cloudflare Pages (https://seiker.pages.dev)
+# cada vez que se suben cambios a la web. Necesita el secreto CLOUDFLARE_API_TOKEN
+# en GitHub: Settings → Secrets and variables → Actions.
+name: Publicar en Cloudflare Pages
+
+on:
+  push:
+    branches: [claude/quirky-ride-3er5lc]
+    paths: ["nueva-web/**", ".github/workflows/publicar-cloudflare.yml"]
+  workflow_dispatch:
+
+concurrency:
+  group: publicar-cloudflare
+  cancel-in-progress: true
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Revisar que esté la clave de Cloudflare
+        id: clave
+        env:
+          TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          if [ -z "$TOKEN" ]; then
+            echo "::warning::Falta el secreto CLOUDFLARE_API_TOKEN: no se publica."
+            echo "hay=no" >> "$GITHUB_OUTPUT"
+          else
+            echo "hay=si" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Sacar archivos internos
+        run: rm -f nueva-web/LEEME.md
+
+      - name: Publicar
+        if: steps.clave.outputs.hay == 'si'
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: 1081d27177afa42d27e2569bd68c0955
+          command: pages deploy nueva-web --project-name=seiker --branch=main --commit-dirty=true
