@@ -53,7 +53,7 @@ Campos de un producto:
 | `destacado` | Hoy no se usa: la sección de destacados se sacó del inicio. Se deja por si vuelve |
 
 Campos opcionales para fichas completas (los usan Starter More, Nitron More,
-Bore More, Kintal More y Natur'l Óleo; copiá uno de esos como modelo):
+Bore More, Kintal More y Oleo Plus; copiá uno de esos como modelo):
 
 | Campo | Qué muestra |
 |---|---|
@@ -140,5 +140,5 @@ en `assets/js/config.js` con `formulario: "formsubmit"`.
 
 ## Después de cambiar algo
 
-Si el hosting muestra la versión vieja, cambiá el número `?v=20261130a` de los
+Si el hosting muestra la versión vieja, cambiá el número `?v=20261130b` de los
 `<script>` y del `<link>` de estilos en las páginas (por ejemplo, a la fecha del día).

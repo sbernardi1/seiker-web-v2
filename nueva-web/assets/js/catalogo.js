@@ -427,13 +427,13 @@
         pie: "Complemento, no sustituto, de la fertilización de base al suelo. Consultá a tu ingeniero agrónomo."
       }],
       notas: [
-        ["Preparación", "Orden de carga: 1 · agua, 2 · Starter More, 3 · agroquímicos + Natur'l Óleo. En fertirriego, diluir en no más del 50% del volumen final y aplicar en el último tercio del riego."],
+        ["Preparación", "Orden de carga: 1 · agua, 2 · Starter More, 3 · agroquímicos + Oleo Plus. En fertirriego, diluir en no más del 50% del volumen final y aplicar en el último tercio del riego."],
         ["Importante", "Complementa, no reemplaza, la fertilización al suelo. Para mejor mojado, sumar un tensioactivo no iónico al 0,5–1%. No aplicar con calor extremo. No exceder las dosis. Probar compatibilidad antes de mezclar."]
       ],
       color: "#E8821E",
       imagen: "assets/img/productos/starter-plus.webp",
       documentos: [{ nombre: "Folleto Starter More", url: "docs/starter-plus.pdf" }],
-      relacionados: ["naturl-oleo"],
+      relacionados: ["oleo-plus"],
       destacado: true
     },
     {
@@ -508,13 +508,13 @@
         pie: "Antes de mezclar con otros productos, hacer una prueba de compatibilidad física. Consultá a tu ingeniero agrónomo."
       }],
       notas: [
-        ["Orden de carga", "1 · Agua, 2 · Nitron More, 3 · Agroquímicos + Natur'l Óleo."],
+        ["Orden de carga", "1 · Agua, 2 · Nitron More, 3 · Agroquímicos + Oleo Plus."],
         ["Importante", "Complementa la fertilización al suelo. Hacer prueba de compatibilidad física antes de mezclar. No aplicar con calor extremo. No exceder las dosis."]
       ],
       color: "#E8821E",
       imagen: "assets/img/productos/mastermins-plus.webp",
       documentos: [{ nombre: "Folleto Nitron More", url: "docs/mastermins-plus.pdf" }],
-      relacionados: ["naturl-oleo"],
+      relacionados: ["oleo-plus"],
       destacado: true
     },
     {
@@ -697,14 +697,15 @@
 
     /* ─────────── COADYUVANTES ─────────── */
     {
-      id: "naturl-oleo",
+      id: "oleo-plus",
+      antes: "Naturl Oleo",          // nombre anterior (Natur'l Óleo): los links viejos lo siguen encontrando
       linea: "coadyuvantes",
-      nombre: "Natur'l Óleo",
+      nombre: "Oleo Plus",
       bajada: "Aceite vegetal de soja",
       tipo: "Coadyuvante · Insecticida / acaricida",
       resumen: "Mejora la emulsión, la cobertura y la adherencia del caldo, y reduce las pérdidas por evaporación y volatilización.",
       descripcion: [
-        "Natur'l Óleo es un coadyuvante a base de aceite vegetal de soja. Mejora la emulsión del caldo, reduce las pérdidas por evaporación y volatilización y, al actuar sobre la tensión superficial de la gota, mejora la cobertura y el mojado aun en hojas con mucha pilosidad o cera.",
+        "Oleo Plus es un coadyuvante a base de aceite vegetal de soja. Mejora la emulsión del caldo, reduce las pérdidas por evaporación y volatilización y, al actuar sobre la tensión superficial de la gota, mejora la cobertura y el mojado aun en hojas con mucha pilosidad o cera.",
         "Funciona como adhesivo antievaporante para herbicidas, insecticidas, acaricidas y fungicidas. También está registrado como insecticida/acaricida."
       ],
       frase: "Lo que se aplica, se queda donde tiene que estar.",
@@ -733,13 +734,13 @@
         modo: "comparar",
         pasos: [
           ["Sin coadyuvante", "La gota queda apoyada sobre pelos y ceras, rebota o se evapora antes de actuar."],
-          ["Con Natur'l Óleo", "Se forma una película continua que cubre, resiste lluvia y rocío y favorece la penetración."]
+          ["Con Oleo Plus", "Se forma una película continua que cubre, resiste lluvia y rocío y favorece la penetración."]
         ],
         nota: "Adhesivo antievaporante para herbicidas, insecticidas, acaricidas y fungicidas."
       },
       guia: [{
         titulo: "Dosis como coadyuvante",
-        columnas: ["Plaguicida", "Natur'l Óleo", "Observación"],
+        columnas: ["Plaguicida", "Oleo Plus", "Observación"],
         filas: [
           ["Glifosato (líquido)", "0,5 l/ha", "Cada 3 l de glifosato"],
           ["Glifosato (sólido) FG, WG, SL", "0,5–0,75 l/ha", "Cada 1,5 kg de glifosato"],
@@ -763,15 +764,15 @@
         pie: "Caldo: 7–8 l por planta con pistola, según edad y tamaño, o 5–10 l por planta con turboatomizador, hasta punto de goteo. Cochinillas: comenzar con las formas jóvenes (fines de septiembre a principios de noviembre), antes de prefloración o después de la caída de pétalos, con 1 o 2 aplicaciones separadas 20 días. Al eliminar las cochinillas desaparecen también la fumagina y las hormigas."
       }],
       notas: [
-        ["Con plaguicida líquido", ["Hacer una premezcla de Natur'l Óleo (0,3–0,5%) con el plaguicida y mezclar bien.", "Llenar el tanque del pulverizador con agua.", "Agregar la premezcla con el agitador en marcha.", "Mantener la agitación durante toda la pulverización."]],
-        ["Con polvo mojable", ["Disolver el plaguicida en el agua justa para formar una pasta.", "Agregar la dosis de Natur'l Óleo y agitar bien.", "Volcar la mezcla al tanque con el agitador en marcha.", "Mantener la agitación durante toda la pulverización."]],
+        ["Con plaguicida líquido", ["Hacer una premezcla de Oleo Plus (0,3–0,5%) con el plaguicida y mezclar bien.", "Llenar el tanque del pulverizador con agua.", "Agregar la premezcla con el agitador en marcha.", "Mantener la agitación durante toda la pulverización."]],
+        ["Con polvo mojable", ["Disolver el plaguicida en el agua justa para formar una pasta.", "Agregar la dosis de Oleo Plus y agitar bien.", "Volcar la mezcla al tanque con el agitador en marcha.", "Mantener la agitación durante toda la pulverización."]],
         ["No mezclar con azufre", "La mezcla daña gravemente el tejido vegetal y provoca caída de hojas, flores y frutos. Solo puede combinarse durante la dormancia, con 1 mes de intervalo entre ambos productos.", "alerta"],
         ["Al aplicar", "Nunca durante la floración. En horas frescas, mejor en días nublados. Sin viento fuerte ni contra el viento. Mantener el envase bien cerrado: el agua afecta la calidad."],
         ["Tiempo de carencia", "No posee. Usado como adhesivo, respetar la carencia del plaguicida que acompaña."]
       ],
       color: "#E8821E",
       imagen: "assets/img/productos/naturl-oleo.webp",
-      documentos: [{ nombre: "Folleto Natur'l Óleo", url: "docs/naturl-oleo.pdf" }],
+      documentos: [{ nombre: "Folleto Oleo Plus", url: "docs/naturl-oleo.pdf" }],
       relacionados: ["starter-more", "nitron-more"],
       destacado: true
     },
