@@ -794,7 +794,7 @@
       // REVISAR (B13): Equipos de riego sin datos técnicos ni foto propia.
       /* FICHA PROVISORIA: completar con modelos, marcas y especificaciones */
       // OCULTO hasta tener la información. Para mostrarlo de nuevo: borrar "oculto: true"
-      // y restaurar los textos marcados "RIEGO OCULTO" en index, caudalimetros y quienes-somos.
+      // y restaurar los textos marcados "RIEGO OCULTO" en index, caudalimetros y seiker.
       oculto: true,
       id: "equipos-riego",
       linea: "caudalimetros",
