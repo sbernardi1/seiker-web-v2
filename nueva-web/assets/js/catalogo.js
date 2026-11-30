@@ -17,7 +17,7 @@
    5. Si el producto cambió de nombre, poné el nombre viejo en
       "antes": los enlaces y búsquedas viejas lo siguen encontrando.
 
-   FICHAS COMPLETAS: Starter Plus es el modelo con todos los
+   FICHAS COMPLETAS: Starter More es el modelo con todos los
    campos (beneficios con título, cómo actúa, guía de dosis,
    notas, folleto PDF). El detalle de cada campo está en LEEME.md.
 
@@ -365,14 +365,15 @@
 
     /* ─────────── NUTRICIÓN ─────────── */
     {
-      id: "starter-plus",
+      id: "starter-more",
+      antes: "Starter Plus",          // nombre anterior: los links viejos y la búsqueda lo siguen encontrando
       linea: "nutricion",
-      nombre: "Starter Plus",
+      nombre: "Starter More",
       bajada: "Micronutrientes foliares",
       tipo: "Fertilizante líquido foliar",
       resumen: "Zinc, manganeso, cobre y boro quelatados, de rápida absorción, para más macollaje, sanidad y rendimiento.",
       descripcion: [
-        "Starter Plus es un fertilizante líquido de aplicación foliar que suministra zinc, manganeso, cobre y boro de forma equilibrada: cuatro micronutrientes en una sola aplicación.",
+        "Starter More es un fertilizante líquido de aplicación foliar que suministra zinc, manganeso, cobre y boro de forma equilibrada: cuatro micronutrientes en una sola aplicación.",
         "Se absorbe rápidamente por hojas, tallos y demás tejidos verdes, y la fracción que llega al suelo puede ser aprovechada por las raíces."
       ],
       // REVISAR (B10): claim "absorción cercana al 100%" (también en "Cómo actúa").
@@ -387,7 +388,7 @@
         ["Zinc disponible", "Aporta zinc rápidamente disponible para la planta."],
         ["Equilibrio", "Suministra micronutrientes de forma equilibrada."],
         ["Macollaje", "Favorece el macollaje y la sanidad del cultivo."],
-        // REVISAR (B5): Starter Plus no declara N en su composición; el título "Más nitrógeno" puede leerse como que lo aporta.
+        // REVISAR (B5): Starter More no declara N en su composición; el título "Más nitrógeno" puede leerse como que lo aporta.
         ["Más nitrógeno", "Complementa y potencia la fertilización nitrogenada."],
         ["Rendimiento", "Contribuye al logro de altos rendimientos."],
         ["Hojas activas", "Hojas más verdes y fotosintéticamente activas."],
@@ -426,24 +427,25 @@
         pie: "Complemento, no sustituto, de la fertilización de base al suelo. Consultá a tu ingeniero agrónomo."
       }],
       notas: [
-        ["Preparación", "Orden de carga: 1 · agua, 2 · Starter Plus, 3 · agroquímicos + Natur'l Óleo. En fertirriego, diluir en no más del 50% del volumen final y aplicar en el último tercio del riego."],
+        ["Preparación", "Orden de carga: 1 · agua, 2 · Starter More, 3 · agroquímicos + Natur'l Óleo. En fertirriego, diluir en no más del 50% del volumen final y aplicar en el último tercio del riego."],
         ["Importante", "Complementa, no reemplaza, la fertilización al suelo. Para mejor mojado, sumar un tensioactivo no iónico al 0,5–1%. No aplicar con calor extremo. No exceder las dosis. Probar compatibilidad antes de mezclar."]
       ],
       color: "#E8821E",
       imagen: "assets/img/productos/starter-plus.webp",
-      documentos: [{ nombre: "Folleto Starter Plus", url: "docs/starter-plus.pdf" }],
+      documentos: [{ nombre: "Folleto Starter More", url: "docs/starter-plus.pdf" }],
       relacionados: ["naturl-oleo"],
       destacado: true
     },
     {
-      id: "mastermins-plus",
+      id: "nitron-more",
+      antes: "Mastermins Plus",          // nombre anterior: los links viejos y la búsqueda lo siguen encontrando
       linea: "nutricion",
-      nombre: "Mastermins Plus",
+      nombre: "Nitron More",
       bajada: "Macro y micronutrientes",
       tipo: "Fertilizante líquido foliar",
       resumen: "Macro y micronutrientes de rápida absorción, con micros quelatados de baja interferencia en mezcla con plaguicidas.",
       descripcion: [
-        "Mastermins Plus es un fertilizante líquido de aplicación foliar que aporta elevadas concentraciones de macro y micronutrientes de rápida absorción y asimilación: nueve nutrientes en una sola aplicación.",
+        "Nitron More es un fertilizante líquido de aplicación foliar que aporta elevadas concentraciones de macro y micronutrientes de rápida absorción y asimilación: nueve nutrientes en una sola aplicación.",
         "Se absorbe rápidamente por hojas, tallos y raíces, y sus micronutrientes quelatados tienen baja interferencia en mezcla con plaguicidas."
       ],
       frase: "Entender lo que el cultivo pide y dárselo en una sola pasada.",
@@ -452,7 +454,7 @@
         ["Manganeso (Mn)", "2%", "≈ 28 g/L"], ["Fósforo (P)", "1,7%", "≈ 24 g/L · asimilable"], ["Magnesio (Mg)", "1%", "≈ 14 g/L"],
         ["Azufre (S)", "1%", "≈ 14 g/L"], ["Boro (B)", "0,5%", "≈ 7 g/L"], ["Molibdeno (Mo)", "0,05%", "≈ 0,7 g/L"]
       ],
-      // REVISAR (B6): pH 1,8 (Mastermins Plus) frente a 7,9 (Starter Plus). ¿Es correcto?
+      // REVISAR (B6): pH 1,8 (Nitron More) frente a 7,9 (Starter More). ¿Es correcto?
       propiedades: [["Densidad", "1,4 g/ml"], ["pH", "1,8"], ["Aspecto", "Líquido marrón, no inflamable"], ["Envase", "Bidón 5 L"]],
       presentacion: "Bidón 5 L",
       dosis: "2–6 l/ha en extensivos",
@@ -476,7 +478,7 @@
         pasos: [
           ["Sin protección", "El ion libre forma compuestos insolubles en el caldo o en el suelo y la planta no lo aprovecha."],
           // REVISAR (B10): claim "absorción cercana al 100%".
-          ["Quelatado · Mastermins Plus", "Llega protegido a la hoja: eficiencia de absorción cercana al 100% y baja interferencia con plaguicidas."]
+          ["Quelatado · Nitron More", "Llega protegido a la hoja: eficiencia de absorción cercana al 100% y baja interferencia con plaguicidas."]
         ]
       },
       guia: [{
@@ -506,30 +508,31 @@
         pie: "Antes de mezclar con otros productos, hacer una prueba de compatibilidad física. Consultá a tu ingeniero agrónomo."
       }],
       notas: [
-        ["Orden de carga", "1 · Agua, 2 · Mastermins Plus, 3 · Agroquímicos + Natur'l Óleo."],
+        ["Orden de carga", "1 · Agua, 2 · Nitron More, 3 · Agroquímicos + Natur'l Óleo."],
         ["Importante", "Complementa la fertilización al suelo. Hacer prueba de compatibilidad física antes de mezclar. No aplicar con calor extremo. No exceder las dosis."]
       ],
       color: "#E8821E",
       imagen: "assets/img/productos/mastermins-plus.webp",
-      documentos: [{ nombre: "Folleto Mastermins Plus", url: "docs/mastermins-plus.pdf" }],
+      documentos: [{ nombre: "Folleto Nitron More", url: "docs/mastermins-plus.pdf" }],
       relacionados: ["naturl-oleo"],
       destacado: true
     },
     {
-      id: "nitrate-balancer",
+      id: "bore-more",
+      antes: "Nitrate Balancer",          // nombre anterior: los links viejos y la búsqueda lo siguen encontrando
       linea: "nutricion",
-      nombre: "Nitrate Balancer",
+      nombre: "Bore More",
       bajada: "Balance fuente / sumidero",
       tipo: "Fertilizante líquido foliar",
       resumen: "Regula el crecimiento vegetativo y lleva los asimilados desde las hojas hacia tubérculos, frutos y órganos de reserva.",
       descripcion: [
-        "Nitrate Balancer es un fertilizante líquido de aplicación foliar que regula la actividad hormonal y modula la relación fuente/sumidero.",
+        "Bore More es un fertilizante líquido de aplicación foliar que regula la actividad hormonal y modula la relación fuente/sumidero.",
         "Frena por un tiempo el crecimiento vegetativo y facilita la máxima transferencia de azúcares desde las hojas hacia los órganos de reserva: tubérculos, frutos, yemas y madera."
       ],
       frase: "Lo que la hoja produce, que llegue a la cosecha.",
       composicion: [["Boro (B)", "8%", "acomplejado · p/v"], ["Molibdeno (Mo)", "0,03%", "acomplejado · p/v"]],
       propiedades: [["Complejante", "Aminas y ácidos carboxílicos"], ["pH", "7,5"], ["Densidad (20 °C)", "1,3 g/ml"], ["Solubilidad (20 °C)", "100%"]],
-      // REVISAR (B9): Nitrate Balancer sin presentación (envase).
+      // REVISAR (B9): Bore More sin presentación (envase).
       presentacion: "",
       dosis: "1–6 l/ha según cultivo",
       cultivos: ["Papa", "Maní", "Maíz", "Cebolla", "Pera", "Manzana", "Vid", "Frutales", "Frutilla", "Palto",
@@ -545,11 +548,11 @@
       ],
       comoActua: {
         titulo: "De la hoja al órgano de reserva.",
-        texto: "Las hojas son la fuente de azúcares; tubérculos, frutos, yemas y madera son los sumideros. Nitrate Balancer inclina ese balance hacia el sumidero que se cosecha.",
+        texto: "Las hojas son la fuente de azúcares; tubérculos, frutos, yemas y madera son los sumideros. Bore More inclina ese balance hacia el sumidero que se cosecha.",
         modo: "comparar",
         pasos: [
           ["Sin balance", "La planta sigue armando hojas y tallos: los azúcares se quedan arriba y el órgano de reserva llena menos."],
-          ["Con Nitrate Balancer", "Freno vegetativo temporario: los asimilados bajan al tubérculo, al fruto o a la madera."]
+          ["Con Bore More", "Freno vegetativo temporario: los asimilados bajan al tubérculo, al fruto o a la madera."]
         ],
         // REVISAR (B10): claim "la absorción se acerca al 100%".
         nota: "Nutrientes acomplejados. Boro y molibdeno van rodeados por un agente complejante (aminas primarias y ácidos carboxílicos) que evita que formen compuestos insolubles en el caldo o en el suelo. Así la absorción se acerca al 100%."
@@ -580,19 +583,20 @@
       ],
       color: "#E8821E",
       imagen: "assets/img/productos/nitrate-balancer.webp",
-      documentos: [{ nombre: "Folleto Nitrate Balancer", url: "docs/nitrate-balancer.pdf" }],
-      relacionados: ["harvest-more"],
+      documentos: [{ nombre: "Folleto Bore More", url: "docs/nitrate-balancer.pdf" }],
+      relacionados: ["kintal-more"],
       destacado: true
     },
     {
-      id: "harvest-more",
+      id: "kintal-more",
+      antes: "Harvest More",          // nombre anterior: los links viejos y la búsqueda lo siguen encontrando
       linea: "nutricion",
-      nombre: "Harvest More 5-5-45",
+      nombre: "Kintal More",
       bajada: "Llenado de frutos",
       tipo: "Fertilizante soluble en polvo",
       resumen: "Fertilizante en polvo 100% soluble, alto en potasio, que moviliza los azúcares hacia frutos y órganos de reserva.",
       descripcion: [
-        "Harvest More 5-5-45 es un fertilizante concentrado en polvo 100% soluble en agua, para aplicación foliar, riego tecnificado o localizado al suelo.",
+        "Kintal More es un fertilizante concentrado en polvo de fórmula 5-5-45, 100% soluble en agua, para aplicación foliar, riego tecnificado o localizado al suelo.",
         "Está formulado para movilizar los azúcares de las hojas hacia los frutos y órganos de almacenamiento durante el crecimiento y el llenado, aumentando el rendimiento y la calidad."
       ],
       frase: "Lo que la hoja produce, el fruto lo cosecha.",
@@ -614,7 +618,7 @@
       ],
       comoActua: {
         titulo: "De la hoja al fruto.",
-        texto: "En crecimiento y llenado, el potasio de Harvest More impulsa el movimiento de los azúcares que produce la hoja hacia donde se arma la cosecha.",
+        texto: "En crecimiento y llenado, el potasio de Kintal More impulsa el movimiento de los azúcares que produce la hoja hacia donde se arma la cosecha.",
         modo: "flujo",
         pasos: [
           ["Fuente · Hoja", "La fotosíntesis genera azúcares que deben salir de la hoja."],
@@ -647,20 +651,21 @@
       ],
       color: "#E8821E",
       imagen: "assets/img/productos/harvest-more.webp",
-      documentos: [{ nombre: "Folleto Harvest More 5-5-45", url: "docs/harvest-more.pdf" }],
-      relacionados: ["nitrate-balancer"],
+      documentos: [{ nombre: "Folleto Kintal More", url: "docs/harvest-more.pdf" }],
+      relacionados: ["bore-more"],
       destacado: true
     },
     {
-      id: "nitroplus-18",
+      id: "nitroplus-m",
+      antes: "Nitroplus 18",          // nombre anterior: los links viejos y la búsqueda lo siguen encontrando
       linea: "nutricion",
-      nombre: "Nitroplus 18",
+      nombre: "Nitroplus M",
       bajada: "Nitrógeno amínico + Calcio",
       tipo: "Fertilizante foliar",
       // REVISAR (B10): claims "100% de eficiencia en el uso del nitrógeno" y "sin pérdidas por volatilización ni lixiviación" (resumen, descripción y beneficios).
       resumen: "Aplicación foliar con una combinación exclusiva de nitrógeno amínico y calcio. Alcanza 100% de eficiencia en el uso del nitrógeno aplicado.",
       descripcion: [
-        "Nitroplus 18 es un fertilizante de aplicación foliar con una combinación exclusiva de nitrógeno amínico y calcio.",
+        "Nitroplus M es un fertilizante de aplicación foliar con una combinación exclusiva de nitrógeno amínico y calcio.",
         "Alcanza el 100% de eficiencia en el uso del nitrógeno aplicado, eliminando las pérdidas por volatilización y lixiviación."
       ],
       composicion: [["N", "18%"], ["Ca", "7%"]],          // la vía foliar va en "aplicacion"
@@ -676,7 +681,7 @@
         pie: "Para otros cultivos, consultá a tu ingeniero agrónomo."
       }],
       notas: [
-        ["Importante", "No aplicar en días calurosos ni en las horas de máxima insolación. Orden de carga: agua, Nitroplus 18 y después los demás productos."]
+        ["Importante", "No aplicar en días calurosos ni en las horas de máxima insolación. Orden de carga: agua, Nitroplus M y después los demás productos."]
       ],
       beneficios: [
         "Nitrógeno amínico + calcio",
@@ -767,7 +772,7 @@
       color: "#E8821E",
       imagen: "assets/img/productos/naturl-oleo.webp",
       documentos: [{ nombre: "Folleto Natur'l Óleo", url: "docs/naturl-oleo.pdf" }],
-      relacionados: ["starter-plus", "mastermins-plus"],
+      relacionados: ["starter-more", "nitron-more"],
       destacado: true
     },
 
