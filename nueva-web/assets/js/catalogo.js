@@ -287,7 +287,7 @@
         "FozSol es un fertilizante de base fosforado líquido que cubre de forma balanceada las necesidades nutricionales de los cultivos en las distintas etapas de desarrollo.",
         "Sus dos formulaciones permiten una rápida disponibilidad y absorción, con menor volatilidad y mayor aprovechamiento por parte del cultivo."
       ],
-      frase: "Fósforo: el nutriente que almacena y transfiere la energía dentro de la planta.",
+      frase: "Fósforo: el nutriente que almacena y transfiere la energía dentro de la planta",
       composicion: [["N", "6 – 16%", "Nitrógeno · según formulación"], ["P", "8 – 9,5%", "Fósforo · según formulación"], ["S", "6%", "Azufre"]],
       /* Tabla de la ficha técnica: una columna por formulación */
       formulaciones: {
@@ -377,7 +377,7 @@
         "Se absorbe rápidamente por hojas, tallos y demás tejidos verdes, y la fracción que llega al suelo puede ser aprovechada por las raíces."
       ],
       // REVISAR (B10): claim "absorción cercana al 100%" (también en "Cómo actúa").
-      frase: "Micronutrientes protegidos, absorción cercana al 100%.",
+      frase: "Micronutrientes protegidos, absorción cercana al 100%",
       composicion: [["Zinc (Zn)", "5%", "≈ 65 g/L"], ["Manganeso (Mn)", "3%", "≈ 39 g/L"], ["Cobre (Cu)", "0,5%", "≈ 6,5 g/L"], ["Boro (B)", "0,5%", "≈ 6,5 g/L"]],
       propiedades: [["Formulación", "Líquido, quelatado"], ["Densidad", "1,3 g/ml"], ["pH", "7,9"], ["Aplicación", "Foliar · semilla · fertirriego"], ["Envase", "Bidón 5 L"]],
       presentacion: "Bidón 5 L",
@@ -396,7 +396,7 @@
         ["Balance", "Ayuda al balance nutricional del cultivo."]
       ],
       comoActua: {
-        titulo: "El poder de la quelatación.",
+        titulo: "El poder de la quelatación",
         texto: "Un quelato es un compuesto en el que una molécula orgánica (el agente quelante) rodea y se enlaza al ion metálico, protegiéndolo de reacciones indeseadas con el medio.",
         modo: "comparar",
         pasos: [
@@ -448,7 +448,7 @@
         "Nitron More es un fertilizante líquido de aplicación foliar que aporta elevadas concentraciones de macro y micronutrientes de rápida absorción y asimilación: nueve nutrientes en una sola aplicación.",
         "Se absorbe rápidamente por hojas, tallos y raíces, y sus micronutrientes quelatados tienen baja interferencia en mezcla con plaguicidas."
       ],
-      frase: "Entender lo que el cultivo pide y dárselo en una sola pasada.",
+      frase: "Entender lo que el cultivo pide y dárselo en una sola pasada",
       composicion: [
         ["Nitrógeno (N)", "10%", "≈ 140 g/L"], ["Potasio (K)", "4,9%", "≈ 69 g/L · soluble"], ["Zinc (Zn)", "4%", "≈ 56 g/L"],
         ["Manganeso (Mn)", "2%", "≈ 28 g/L"], ["Fósforo (P)", "1,7%", "≈ 24 g/L · asimilable"], ["Magnesio (Mg)", "1%", "≈ 14 g/L"],
@@ -472,7 +472,7 @@
         ["Rendimiento", "Aumenta el rendimiento del cultivo."]
       ],
       comoActua: {
-        titulo: "Micronutrientes quelatados.",
+        titulo: "Micronutrientes quelatados",
         texto: "El agente quelante, una molécula orgánica, rodea al ion metálico y lo protege de reacciones indeseadas en el caldo y en contacto con el suelo.",
         modo: "comparar",
         pasos: [
@@ -529,7 +529,7 @@
         "Bore More es un fertilizante líquido de aplicación foliar que regula la actividad hormonal y modula la relación fuente/sumidero.",
         "Frena por un tiempo el crecimiento vegetativo y facilita la máxima transferencia de azúcares desde las hojas hacia los órganos de reserva: tubérculos, frutos, yemas y madera."
       ],
-      frase: "Lo que la hoja produce, que llegue a la cosecha.",
+      frase: "Lo que la hoja produce, que llegue a la cosecha",
       composicion: [["Boro (B)", "8%", "acomplejado · p/v"], ["Molibdeno (Mo)", "0,03%", "acomplejado · p/v"]],
       propiedades: [["Complejante", "Aminas y ácidos carboxílicos"], ["pH", "7,5"], ["Densidad (20 °C)", "1,3 g/ml"], ["Solubilidad (20 °C)", "100%"]],
       // REVISAR (B9): Bore More sin presentación (envase).
@@ -547,7 +547,7 @@
         ["Yemas fértiles", "Mejora la fertilidad de las yemas futuras y favorece la brotación."]
       ],
       comoActua: {
-        titulo: "De la hoja al órgano de reserva.",
+        titulo: "De la hoja al órgano de reserva",
         texto: "Las hojas son la fuente de azúcares; tubérculos, frutos, yemas y madera son los sumideros. Bore More inclina ese balance hacia el sumidero que se cosecha.",
         modo: "comparar",
         pasos: [
@@ -599,7 +599,7 @@
         "Kintal More es un fertilizante concentrado en polvo de fórmula 5-5-45, 100% soluble en agua, para aplicación foliar, riego tecnificado o localizado al suelo.",
         "Está formulado para movilizar los azúcares de las hojas hacia los frutos y órganos de almacenamiento durante el crecimiento y el llenado, aumentando el rendimiento y la calidad."
       ],
-      frase: "Lo que la hoja produce, el fruto lo cosecha.",
+      frase: "Lo que la hoja produce, el fruto lo cosecha",
       composicion: [["Nitrógeno (N)", "5%", "Nitrógeno total, sin nitratos"], ["Fósforo (P₂O₅)", "5%", "2,1% de fósforo asimilable (P)"], ["Potasio (K₂O)", "45%", "37,4% de potasio soluble (K)"]],   // 45% K₂O × 0,830 = 37,35% K
       // REVISAR: 5% P₂O₅ × 0,436 = 2,18% P (redondeado da 2,2%); la ficha dice 2,1%.
       propiedades: [["Micronutrientes", "Zn 0,1% · Cu 0,05% · B 0,02% · Co 0,001%"], ["Trazas", "Mn y Mo"], ["Formulación", "Polvo soluble, azul"], ["Envase", "Bolsa 25 kg"]],
@@ -617,7 +617,7 @@
         ["Sin nitratos", "Nitrógeno total sin nitratos, ideal para la etapa de maduración."]
       ],
       comoActua: {
-        titulo: "De la hoja al fruto.",
+        titulo: "De la hoja al fruto",
         texto: "En crecimiento y llenado, el potasio de Kintal More impulsa el movimiento de los azúcares que produce la hoja hacia donde se arma la cosecha.",
         modo: "flujo",
         pasos: [
@@ -708,7 +708,7 @@
         "Oleo Plus es un coadyuvante a base de aceite vegetal de soja. Mejora la emulsión del caldo, reduce las pérdidas por evaporación y volatilización y, al actuar sobre la tensión superficial de la gota, mejora la cobertura y el mojado aun en hojas con mucha pilosidad o cera.",
         "Funciona como adhesivo antievaporante para herbicidas, insecticidas, acaricidas y fungicidas. También está registrado como insecticida/acaricida."
       ],
-      frase: "Lo que se aplica, se queda donde tiene que estar.",
+      frase: "Lo que se aplica, se queda donde tiene que estar",
       // REVISAR (B8): 85 g por cada 100 cm³ es p/v; 93% p/p × 0,92 g/cm³ ≈ 85 g/100 cm³. ¿Corregir la unidad a p/v?
       composicion: [["Aceite de soja", "93%", "85 g por cada 100 cm³ · p/p"], ["Dosis general", "0,5% v/v", "en todos los cultivos"]],
       tituloComposicion: "Composición y dosis",
@@ -729,7 +729,7 @@
         ["Biodegradable", "Base vegetal fácilmente biodegradable, sin halógenos orgánicos ni metales."]
       ],
       comoActua: {
-        titulo: "La gota moja, se adhiere y penetra.",
+        titulo: "La gota moja, se adhiere y penetra",
         texto: "Al bajar la tensión superficial, la gota deja de rebotar o quedarse apoyada sobre pelos y ceras: se extiende sobre la hoja o el insecto, se evapora menos y el producto queda adherido más tiempo.",
         modo: "comparar",
         pasos: [
