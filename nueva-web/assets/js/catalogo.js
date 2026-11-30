@@ -431,7 +431,7 @@
         ["Importante", "Complementa, no reemplaza, la fertilización al suelo. Para mejor mojado, sumar un tensioactivo no iónico al 0,5–1%. No aplicar con calor extremo. No exceder las dosis. Probar compatibilidad antes de mezclar."]
       ],
       color: "#E8821E",
-      imagen: "assets/img/productos/starter-plus.webp",
+      imagen: "assets/img/productos/starter-more.webp",
       documentos: [{ nombre: "Folleto Starter More", url: "docs/starter-plus.pdf" }],
       relacionados: ["oleo-plus"],
       destacado: true
@@ -512,7 +512,7 @@
         ["Importante", "Complementa la fertilización al suelo. Hacer prueba de compatibilidad física antes de mezclar. No aplicar con calor extremo. No exceder las dosis."]
       ],
       color: "#E8821E",
-      imagen: "assets/img/productos/mastermins-plus.webp",
+      imagen: "assets/img/productos/nitron-more.webp",
       documentos: [{ nombre: "Folleto Nitron More", url: "docs/mastermins-plus.pdf" }],
       relacionados: ["oleo-plus"],
       destacado: true
@@ -582,7 +582,7 @@
         ["Metales pesados", "Arsénico 17,4 mg/kg · plomo, cadmio y mercurio < 0,5 mg/kg (límite analítico 0,5 mg/kg)."]
       ],
       color: "#E8821E",
-      imagen: "assets/img/productos/nitrate-balancer.webp",
+      imagen: "assets/img/productos/bore-more.webp",
       documentos: [{ nombre: "Folleto Bore More", url: "docs/nitrate-balancer.pdf" }],
       relacionados: ["kintal-more"],
       destacado: true
@@ -650,7 +650,7 @@
         ["Importante", "No dejar las bolsas abiertas: el producto toma humedad del aire. Complementa, no reemplaza, la fertilización al suelo. Usar con tensioactivo o junto con agroquímicos. No aplicar con temperatura o insolación elevadas."]
       ],
       color: "#E8821E",
-      imagen: "assets/img/productos/harvest-more.webp",
+      imagen: "assets/img/productos/kintal-more.webp",
       documentos: [{ nombre: "Folleto Kintal More", url: "docs/harvest-more.pdf" }],
       relacionados: ["bore-more"],
       destacado: true
@@ -690,7 +690,7 @@
         "Aplicación foliar"
       ],
       color: "#5E8A2E",
-      imagen: "assets/img/productos/nitroplus-18.webp",
+      imagen: "assets/img/productos/nitroplus-m.webp",
       documentos: [],
       destacado: false
     },
@@ -771,7 +771,7 @@
         ["Tiempo de carencia", "No posee. Usado como adhesivo, respetar la carencia del plaguicida que acompaña."]
       ],
       color: "#E8821E",
-      imagen: "assets/img/productos/naturl-oleo.webp",
+      imagen: "assets/img/productos/oleo-plus.webp",
       documentos: [{ nombre: "Folleto Oleo Plus", url: "docs/naturl-oleo.pdf" }],
       relacionados: ["starter-more", "nitron-more"],
       destacado: true
