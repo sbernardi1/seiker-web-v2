@@ -123,7 +123,7 @@
       '<div class="util"><div class="wrap util-in">' +
         '<span class="util-l">Desarrollo agrotecnológico para el campo argentino</span>' +
         '<nav class="util-r" aria-label="Secundario">' +
-          '<a href="quienes-somos.html">Quiénes somos</a>' +
+          '<a href="quienes-somos.html">Seiker</a>' +
           '<a href="agronomia.html">I+D</a>' +
           (c.telefono ? '<a href="' + esc(hrefContacto("telefono", c.telefono)) + '">' + ico("tel") + esc(c.telefono) + "</a>" : "") +
           '<span class="util-pais">' + ico("mundo") + "Argentina | Español</span>" +
@@ -138,7 +138,7 @@
             htmlMega() +
           "</li>" +
           '<li class="m-item" data-sec="agronomia"><a class="m-link" href="agronomia.html">I+D</a></li>' +
-          '<li class="m-item" data-sec="nosotros"><a class="m-link" href="quienes-somos.html">Quiénes somos</a></li>' +
+          '<li class="m-item" data-sec="nosotros"><a class="m-link" href="quienes-somos.html">Seiker</a></li>' +
           '<li class="m-item" data-sec="contacto"><a class="m-link" href="contacto.html">Contacto</a></li>' +
         "</ul></nav>" +
         '<div class="hdr-tools">' +
@@ -171,7 +171,7 @@
           '<a class="btn btn--pri mn-cta" href="productos.html">' + ico("lupa") + "Buscador de productos</a>" +
           '<p class="mn-h">Productos y soluciones</p>' + grupos +
           '<a class="mn-row" href="agronomia.html">I+D</a>' +
-          '<a class="mn-row" href="quienes-somos.html">Quiénes somos</a>' +
+          '<a class="mn-row" href="quienes-somos.html">Seiker</a>' +
           '<a class="mn-row" href="contacto.html">Contacto</a>' +
           '<div class="mn-foot">' +
             (c.telefono ? '<p><a href="' + esc(hrefContacto("telefono", c.telefono)) + '">' + ico("tel") + esc(c.telefono) + "</a></p>" : "") +
@@ -223,7 +223,7 @@
           "</div>" +
           cols +
           '<div class="ft-col"><h4>Compañía</h4><ul>' +
-            '<li><a href="quienes-somos.html">Quiénes somos</a></li>' +
+            '<li><a href="quienes-somos.html">Seiker</a></li>' +
             '<li><a href="agronomia.html">I+D</a></li>' +
             '<li><a href="contacto.html">Contacto</a></li>' +
           "</ul></div>" +
@@ -431,7 +431,7 @@
   var indice = null, resultados = [], sel = -1;
 
   var PAGINAS = [
-    ["Quiénes somos", "quienes-somos.html", "Seiker. Empresa argentina del sector agropecuario e industrial. Asesoramiento, respuesta 24 h, tecnología, sustentabilidad, financiación."],
+    ["Seiker", "quienes-somos.html", "Quiénes somos. Empresa argentina del sector agropecuario e industrial. Asesoramiento, respuesta 24 h, tecnología, sustentabilidad, financiación."],
     ["I+D", "agronomia.html", "Investigación y desarrollo, agronomía. Notas técnicas y preguntas frecuentes sobre fertilización líquida, boro en girasol, zinc en gramíneas y elección del calibre del caudalímetro."],
     ["Cómo funciona un caudalímetro electromagnético", "caudalimetros.html#como-funciona", "Ley de Faraday, E = B · v · D. Medición sin partes móviles. Simulador de caudal y diámetro nominal."],
     ["Venta, instalación y reparación", "caudalimetros.html#servicio", "Servicio técnico de caudalímetros: venta, instalación, puesta en marcha, mantenimiento preventivo y correctivo, recalibración."],
