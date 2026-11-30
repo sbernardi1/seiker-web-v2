@@ -431,7 +431,7 @@
   var indice = null, resultados = [], sel = -1;
 
   var PAGINAS = [
-    ["Seiker", "quienes-somos.html", "Quiénes somos. Empresa argentina del sector agropecuario e industrial. Asesoramiento, respuesta 24 h, tecnología, sustentabilidad, financiación."],
+    ["Seiker", "quienes-somos.html", "Quiénes somos. Fabricación, importación, investigación + desarrollo en fertilizantes y nutrición vegetal. Asesoramiento, respuesta 24 h, tecnología, sustentabilidad, financiación."],
     ["I+D", "agronomia.html", "Investigación y desarrollo, agronomía. Notas técnicas y preguntas frecuentes sobre fertilización líquida, boro en girasol, zinc en gramíneas y elección del calibre del caudalímetro."],
     ["Cómo funciona un caudalímetro electromagnético", "caudalimetros.html#como-funciona", "Ley de Faraday, E = B · v · D. Medición sin partes móviles. Simulador de caudal y diámetro nominal."],
     ["Venta, instalación y reparación", "caudalimetros.html#servicio", "Servicio técnico de caudalímetros: venta, instalación, puesta en marcha, mantenimiento preventivo y correctivo, recalibración."],
