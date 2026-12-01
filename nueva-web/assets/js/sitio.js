@@ -124,7 +124,7 @@
         '<span class="util-l">Desarrollo agrotecnológico para el campo argentino</span>' +
         '<nav class="util-r" aria-label="Secundario">' +
           '<a href="seiker.html">Seiker</a>' +
-          '<a href="agronomia.html">I+D</a>' +
+          '<a href="id.html">I+D</a>' +
           (c.telefono ? '<a href="' + esc(hrefContacto("telefono", c.telefono)) + '">' + ico("tel") + esc(c.telefono) + "</a>" : "") +
           '<span class="util-pais">' + ico("mundo") + "Argentina | Español</span>" +
         "</nav>" +
@@ -137,7 +137,7 @@
             '<button class="m-link" type="button" aria-expanded="false" aria-controls="mega-prod">Productos y soluciones' + ico("chevron", "chev") + "</button>" +
             htmlMega() +
           "</li>" +
-          '<li class="m-item" data-sec="agronomia"><a class="m-link" href="agronomia.html">I+D</a></li>' +
+          '<li class="m-item" data-sec="agronomia"><a class="m-link" href="id.html">I+D</a></li>' +
           '<li class="m-item" data-sec="nosotros"><a class="m-link" href="seiker.html">Seiker</a></li>' +
           '<li class="m-item" data-sec="contacto"><a class="m-link" href="contacto.html">Contacto</a></li>' +
         "</ul></nav>" +
@@ -170,7 +170,7 @@
           "</div>" +
           '<a class="btn btn--pri mn-cta" href="productos.html">' + ico("lupa") + "Buscador de productos</a>" +
           '<p class="mn-h">Productos y soluciones</p>' + grupos +
-          '<a class="mn-row" href="agronomia.html">I+D</a>' +
+          '<a class="mn-row" href="id.html">I+D</a>' +
           '<a class="mn-row" href="seiker.html">Seiker</a>' +
           '<a class="mn-row" href="contacto.html">Contacto</a>' +
           '<div class="mn-foot">' +
@@ -224,7 +224,7 @@
           cols +
           '<div class="ft-col"><h4>Compañía</h4><ul>' +
             '<li><a href="seiker.html">Seiker</a></li>' +
-            '<li><a href="agronomia.html">I+D</a></li>' +
+            '<li><a href="id.html">I+D</a></li>' +
             '<li><a href="contacto.html">Contacto</a></li>' +
           "</ul></div>" +
         "</div>" +
@@ -432,7 +432,7 @@
 
   var PAGINAS = [
     ["Seiker", "seiker.html", "Quiénes somos. Fabricación, importación, investigación + desarrollo en fertilizantes y nutrición vegetal. Asesoramiento, respuesta 24 h, tecnología, sustentabilidad, financiación."],
-    ["I+D", "agronomia.html", "Investigación y desarrollo, agronomía. Notas técnicas y preguntas frecuentes sobre fertilización líquida, boro en girasol, zinc en gramíneas y elección del calibre del caudalímetro."],
+    ["I+D", "id.html", "Investigación y desarrollo, agronomía. Notas técnicas y preguntas frecuentes sobre fertilización líquida, boro en girasol, zinc en gramíneas y elección del calibre del caudalímetro."],
     ["Cómo funciona un caudalímetro electromagnético", "caudalimetros.html#como-funciona", "Ley de Faraday, E = B · v · D. Medición sin partes móviles. Simulador de caudal y diámetro nominal."],
     ["Venta, instalación y reparación", "caudalimetros.html#servicio", "Servicio técnico de caudalímetros: venta, instalación, puesta en marcha, mantenimiento preventivo y correctivo, recalibración."],
     ["Usos industriales y agropecuarios", "caudalimetros.html#usos", "Aguas subterráneas, agua potable, efluentes, riego, industria alimentaria, química, minería e hidrocarburos, medición fiscal."],

@@ -16,7 +16,7 @@ Abrí `index.html` con doble clic. Para publicarla, subí **todo el contenido de
 | `fertilizantes.html` | Página de la línea de fertilizantes (NitroSol y FozSol) |
 | `linea.html?id=...` | Página de las líneas sin página propia (Nutrición, Coadyuvantes y las que se sumen) |
 | `caudalimetros.html` | Página de la línea Agroprecisión (caudalímetros y equipos de riego), con el simulador "Cómo funciona" |
-| `agronomia.html` | Notas técnicas y preguntas frecuentes |
+| `id.html` | Notas técnicas y preguntas frecuentes |
 | `seiker.html` | Empresa |
 | `contacto.html` | Formulario y datos de contacto |
 | `privacidad.html` | Política de privacidad y cookies |
