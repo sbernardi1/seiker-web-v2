@@ -130,7 +130,8 @@
         "</nav>" +
       "</div></div>" +
       '<div class="hdr"><div class="wrap hdr-in">' +
-        '<a class="logo" href="index.html" aria-label="Seiker — inicio">' +
+        /* El logo lleva al Instagram de la empresa (antes llevaba al inicio) */
+        '<a class="logo" href="'+ "https://www.instagram.com/seiker_ar/" +'" target="_blank" rel="noopener" aria-label="Seiker en Instagram (@seiker_ar)">' +
           '<img src="assets/img/logo-seiker.webp" alt="Seiker" width="1047" height="238" /></a>' +
         '<nav class="menu" aria-label="Principal"><ul>' +
           '<li class="m-item has-mega" data-sec="productos">' +
@@ -165,7 +166,7 @@
       '<div class="ov ov--side" id="mnav" role="dialog" aria-modal="true" aria-label="Menú">' +
         '<div class="mn">' +
           '<div class="mn-top">' +
-            '<img src="assets/img/logo-seiker.webp" alt="Seiker" width="1047" height="238" />' +
+            '<a class="logo-ig" href="https://www.instagram.com/seiker_ar/" target="_blank" rel="noopener" aria-label="Seiker en Instagram (@seiker_ar)"><img src="assets/img/logo-seiker.webp" alt="Seiker" width="1047" height="238" /></a>' +
             '<button class="ib" type="button" data-cerrar aria-label="Cerrar menú">' + ico("cerrar") + "</button>" +
           "</div>" +
           '<a class="btn btn--pri mn-cta" href="productos.html">' + ico("lupa") + "Buscador de productos</a>" +
@@ -217,7 +218,7 @@
       '<div class="ft-main"><div class="wrap">' +
         '<div class="ft-grid">' +
           '<div class="ft-brand">' +
-            '<img src="assets/img/logo-seiker-blanco.webp" alt="Seiker" width="1047" height="238" />' +
+            '<a class="logo-ig" href="https://www.instagram.com/seiker_ar/" target="_blank" rel="noopener" aria-label="Seiker en Instagram (@seiker_ar)"><img src="assets/img/logo-seiker-blanco.webp" alt="Seiker" width="1047" height="238" /></a>' +
             "<p>Fertilizantes, nutrición, coadyuvantes y agroprecisión para el agro y la industria argentina.</p>" +
             (redes ? '<div class="ft-redes">' + redes + "</div>" : "") +
           "</div>" +

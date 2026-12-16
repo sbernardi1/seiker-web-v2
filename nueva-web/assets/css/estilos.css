@@ -778,6 +778,7 @@ a.ci-v:hover { text-decoration: underline; }
 .ft-main { background: var(--prim); color: rgba(255, 255, 255, .72); padding: 72px 0 56px; font-size: .95rem; }
 .ft-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 40px; }
 .ft-brand img { height: 38px; width: auto; margin-bottom: 20px; }
+.logo-ig { display: inline-block; line-height: 0; }   /* logo con link a Instagram */
 .ft-brand p { max-width: 300px; }
 .ft-redes { display: flex; gap: 10px; margin-top: 18px; }
 .ft-redes a { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; border: 1px solid rgba(255, 255, 255, .25); color: #fff; transition: background .2s; }
