@@ -35,7 +35,7 @@
 
     /* Dejar la URL vacía oculta el ícono. REVISAR: faltan las cuentas reales. */
     redes: {
-      instagram: "",
+      instagram: "https://www.instagram.com/seiker_ar/",
       facebook: "",
       linkedin: "",
       youtube: ""
