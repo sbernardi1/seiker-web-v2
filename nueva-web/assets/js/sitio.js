@@ -1257,8 +1257,12 @@
 
       if (!servicio || !window.fetch) { aviso("error"); return; }   // sin servicio: aviso con el mail
       enviando(true);
+      /* Si el servicio no contesta en 30 segundos se corta y se ofrece el mail: nunca queda en "Enviando…" */
+      var corte = window.AbortController ? new AbortController() : null;
+      var reloj = setTimeout(function () { if (corte) corte.abort(); }, 30000);
       fetch("https://formsubmit.co/ajax/" + (CFG.formularioClave || c.email), {
         method: "POST",
+        signal: corte ? corte.signal : undefined,
         headers: { "Content-Type": "application/json", "Accept": "application/json" },
         body: JSON.stringify({
           _subject: asunto,
@@ -1282,9 +1286,10 @@
           return "error";
         }, function () { return "error"; });
       }).then(function (res) {
+        clearTimeout(reloj);
         if (res === "ok") { f.reset(); llenarProductos(); }
         aviso(res); enviando(false);
-      }, fallo);
+      }, function () { clearTimeout(reloj); fallo(); });
     });
     f.addEventListener("input", function (e) {
       var g = e.target.closest(".fg");
