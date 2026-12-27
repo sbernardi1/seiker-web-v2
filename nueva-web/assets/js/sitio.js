@@ -1165,6 +1165,69 @@
   }
 
   /* ----------------------------------------------------------
+     EMAIL DEL FORMULARIO
+     Además de la forma, detecta errores de tipeo en los correos más
+     usados (gmail.con, hotmial.com) y consulta en el DNS público de
+     Cloudflare si existe lo que va después de la @: manda solo esa
+     parte, nunca la dirección completa. No puede saber si la casilla
+     existe. Si el DNS no contesta, la consulta se envía igual.
+     ---------------------------------------------------------- */
+  var CORREOS = ["gmail", "hotmail", "yahoo", "outlook", "icloud"];
+  var PARECIDOS = ["mail", "email", "ymail", "cloud"];   // existen: no son errores de tipeo
+  var FIN_MAL = /\.(?:con|cmo|ocm|coom|comm|cim|cpm|clm|vom|xom|c)(\.ar)?$/;   // .con en vez de .com
+
+  /* ¿Se diferencian en una sola letra? (falta, sobra, está cambiada o hay dos cruzadas) */
+  function unaLetra(a, b) {
+    var i = 0;
+    while (i < a.length && a[i] === b[i]) i++;
+    a = a.slice(i); b = b.slice(i);
+    return a !== b && (a.slice(1) === b.slice(1) || a === b.slice(1) || a.slice(1) === b ||
+      (a[0] === b[1] && a[1] === b[0] && a.slice(2) === b.slice(2)));
+  }
+  /* Dominio corregido si parece mal escrito; "" si no hay nada que corregir */
+  function corregirDominio(dom) {
+    var d = dom.replace(/^(gmail|hotmail|yahoo|outlook|icloud)com/, "$1.com").replace(FIN_MAL, ".com$1").replace(/\.comar$/, ".com.ar");
+    var i = d.indexOf("."), nom = i < 0 ? d : d.slice(0, i), fin = i < 0 ? "" : d.slice(i);
+    var marca = CORREOS.filter(function (c) { return nom === c || (PARECIDOS.indexOf(nom) < 0 && unaLetra(nom, c)); })[0];
+    if (marca && fin) {
+      nom = marca;
+      if (marca === "gmail" || marca === "icloud" || /^\.(co|cm|om)$/.test(fin)) fin = ".com";   // esas dos son solo .com
+    }
+    return nom + fin === dom ? "" : nom + fin;
+  }
+  /* cb("no") = no existe o rechaza correo; cb("sin") = existe, sin servidor de correo; cb("falla") = no responde;
+     cb("") = bien, o no se pudo consultar */
+  var dominios = {};
+  function consultarDominio(dom, cb) {
+    if (dom in dominios || !window.fetch) { cb(dominios[dom] || ""); return; }
+    var listo = false, limite = setTimeout(function () { fin(""); }, 4000);
+    function fin(r, guardar) {
+      if (listo) return;
+      listo = true; clearTimeout(limite);
+      if (guardar) dominios[dom] = r;
+      cb(r);
+    }
+    fetch("https://cloudflare-dns.com/dns-query?type=MX&name=" + encodeURIComponent(dom), { headers: { "Accept": "application/dns-json" } })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        var mx = (j.Answer || []).filter(function (a) { return a.type === 15; });
+        var rechaza = mx.length > 0 && mx.every(function (a) { return /^\d+\s*(localhost)?\.?$/.test(a.data); });
+        return j.Status === 3 || rechaza ? "no" : j.Status === 2 ? "falla" : j.Status === 0 && !mx.length ? "sin" : "";
+      })
+      .then(function (r) { fin(r, true); }, function () { fin(""); });
+  }
+  /* cb(r): r.forma = mal escrito; r.mal = no existe; r.duda = se avisa y, si insiste, se envía; r.sug = dirección corregida */
+  function revisarEmail(v, cb) {
+    var a = v.lastIndexOf("@"), usuario = v.slice(0, a), dom = v.slice(a + 1).toLowerCase();
+    var bien = corregirDominio(dom), sug = bien && usuario + "@" + bien;
+    if (!/^[^.]+(\.[^.]+)*$/.test(usuario) || (!bien && !/\.[a-z][a-z0-9-]+$/.test(dom))) { cb({ forma: true }); return; }
+    if (bien && (!/\.[a-z]{2,}$/.test(dom) || (FIN_MAL.test(dom) && !/\.ar$/.test(dom)) || /^(gmail|icloud)\./.test(dom))) { cb({ mal: true, sug: sug }); return; }
+    consultarDominio(dom, function (d) {
+      cb(d === "no" || (bien && d) ? { mal: true, sug: sug } : bien || d === "sin" ? { duda: true, sug: sug } : {});
+    });
+  }
+
+  /* ----------------------------------------------------------
      CONTACTO: completa línea y producto desde la URL y envía la
      consulta directo a la casilla de contacto.email a través del
      servicio elegido en SEIKER_CONFIG.formulario. Nunca abre solo el
@@ -1226,16 +1289,57 @@
       btn.disabled = si; btn.setAttribute("aria-busy", si ? "true" : "false");
       if (btnTxt) btnTxt.textContent = si ? "Enviando…" : "Enviar consulta";
     }
+    /* Email: se revisa al salir del campo y otra vez al enviar */
+    var mail = $("#f-email"), gMail = mail.closest(".fg"), eMail = $(".fg-err", gMail), eBase = eMail.textContent, avisado = "";
+    function errorEmail(r, alEnviar) {
+      var fin = r.duda && alEnviar ? " Si está bien como la escribiste, volvé a tocar «Enviar consulta»." : "";
+      eMail.textContent = r.forma ? eBase
+        : r.sug ? (r.mal ? "Esa dirección de email no existe. " : "") + "¿Quisiste decir "
+        : r.mal ? "Esa dirección de email no existe: revisá lo que va después de la @."
+        : "Parece que esa dirección no recibe correos: revisala." + fin;
+      if (r.sug) {
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "fg-sug"; b.textContent = r.sug;
+        b.addEventListener("click", function () { mail.value = r.sug; gMail.classList.remove("err"); mail.focus(); });
+        eMail.appendChild(b);
+        eMail.appendChild(document.createTextNode("?" + fin));
+      }
+      gMail.classList.add("err");
+    }
+    /* Al tocar "Enviar", el campo pierde el foco: si el aviso apareciera ahí, movería el botón y se
+       perdería el toque. En ese caso avisa el envío, que revisa lo mismo. */
+    var tocando = false;
+    btn.addEventListener("pointerdown", function () { tocando = true; });
+    mail.addEventListener("input", function () { tocando = false; });
+    function verEmail() {
+      var v = mail.value.trim();
+      if (!mail.checkValidity()) { errorEmail({ forma: true }); return; }
+      revisarEmail(v, function (r) {
+        if ((r.forma || r.mal || r.duda) && mail.value.trim() === v && !tocando && !btn.disabled) errorEmail(r);
+      });
+    }
+    mail.addEventListener("change", function () { if (mail.value.trim() && !tocando) verEmail(); });
     f.addEventListener("submit", function (e) {
       e.preventDefault();
       aviso(null);
+      tocando = false;
       var faltan = $$("[required]", f).filter(function (i) {
         var ok = i.type === "checkbox" ? i.checked : i.value.trim() && (!i.checkValidity || i.checkValidity());
+        if (i === mail) { if (ok) return false; eMail.textContent = eBase; }   // con buena forma, se revisa abajo
         i.closest(".fg").classList.toggle("err", !ok);
         return !ok;
       });
-      if (faltan.length) { faltan[0].focus(); return; }
-
+      if (faltan.length) { faltan[0].focus(); if (faltan.indexOf(mail) < 0) verEmail(); return; }
+      enviando(true);
+      var v = mail.value.trim();
+      revisarEmail(v, function (r) {
+        if (r.duda && avisado === v) r = {};   // ya se le avisó y volvió a enviar: se respeta
+        if (r.forma || r.mal || r.duda) { avisado = v; enviando(false); errorEmail(r, true); mail.focus(); return; }
+        gMail.classList.remove("err");
+        mandar();
+      });
+    });
+    function mandar() {
       var d = function (id) { var el = document.getElementById(id); return el ? el.value.trim() : ""; };
       var pr = producto(sp.value), li = sl.options[sl.selectedIndex];
       var asunto = "Consulta web — " + (pr ? pr.nombre : (li && li.value ? li.text : "Seiker"));
@@ -1255,10 +1359,9 @@
 
       /* Trampa para robots: un campo oculto que una persona nunca completa */
       var trampa = $('[name="_honey"]', f);
-      if (trampa && trampa.value) { f.reset(); aviso("ok"); return; }
+      if (trampa && trampa.value) { f.reset(); aviso("ok"); enviando(false); return; }
 
-      if (!servicio || !window.fetch) { aviso("error"); return; }   // sin servicio: aviso con el mail
-      enviando(true);
+      if (!servicio || !window.fetch) { aviso("error"); enviando(false); return; }   // sin servicio: aviso con el mail
       /* El servicio puede tardar (con FormSubmit hubo envíos correctos de 99 segundos): a los 10 se avisa y se
          sigue esperando; a los 2 minutos se corta y se ofrece el mail. Nunca queda en "Enviando…" sin explicación. */
       var corte = window.AbortController ? new AbortController() : null;
@@ -1293,7 +1396,7 @@
         if (res === "ok") { f.reset(); llenarProductos(); }
         aviso(res); enviando(false);
       }, function () { llego(); fallo(); });
-    });
+    }
     f.addEventListener("input", function (e) {
       var g = e.target.closest(".fg");
       if (g) g.classList.remove("err");

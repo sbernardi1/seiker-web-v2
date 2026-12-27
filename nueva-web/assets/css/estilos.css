@@ -751,6 +751,7 @@ a.ci-v:hover { text-decoration: underline; }
 .fg-err { display: none; font-size: .84rem; color: var(--error); margin-top: 5px; }
 .fg.err input, .fg.err select, .fg.err textarea { border-color: var(--error); }
 .fg.err .fg-err { display: block; }
+.fg-sug { padding: 0; border: 0; background: none; font: inherit; font-weight: 500; color: inherit; text-align: left; text-decoration: underline; overflow-wrap: anywhere; cursor: pointer; }
 .fg--ck label { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; color: var(--gris-600); font-size: .9rem; cursor: pointer; }
 .fg--ck input { width: 18px; height: 18px; flex: none; margin-top: 2px; accent-color: var(--prim); }
 .fg--ck a { color: var(--prim-3); text-decoration: underline; }

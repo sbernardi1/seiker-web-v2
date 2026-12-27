@@ -159,6 +159,11 @@ El servicio se elige en `assets/js/config.js` (hoy, Web3Forms):
 - **Si el envío demora** más de 10 segundos, el visitante ve un aviso y la web sigue
   esperando. **Si falla** (sin conexión, servicio caído, sin activar o sin respuesta en 2
   minutos), ve un aviso con el mail y un enlace que abre su correo con la consulta ya escrita.
+- **Email del visitante:** no se envía si está mal escrito o si lo que va después de la @ no
+  existe (`gmail.con`), y se propone la dirección corregida. Si parece un error pero existe
+  (`hotmial.com`), avisa y deja enviar al segundo intento. Lo consulta en el DNS público de
+  Cloudflare; si no contesta en 4 segundos, la consulta sale igual. No puede saber si la
+  casilla existe (`nombreinventado@gmail.com`).
 - **Spam:** un campo oculto que las personas no ven frena a la mayoría de los robots, y
   `formularioClave` evita mostrar el mail en el código.
 - En la vista previa de claude.ai el envío no funciona (bloquea conexiones externas):
@@ -166,5 +171,5 @@ El servicio se elige en `assets/js/config.js` (hoy, Web3Forms):
 
 ## Después de cambiar algo
 
-Si el hosting muestra la versión vieja, cambiá el número `?v=20270101` de los
+Si el hosting muestra la versión vieja, cambiá el número `?v=20270102` de los
 `<script>` y del `<link>` de estilos en las páginas (por ejemplo, a la fecha del día).
