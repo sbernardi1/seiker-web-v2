@@ -43,9 +43,11 @@
     v = String(v || "").trim();
     return tipo === "whatsapp" ? "+" + v.replace(/\D/g, "") : v;
   }
+  /* Una dirección mal copiada (?q=100%) no puede romper la página */
+  function decodificar(s) { try { return decodeURIComponent(s); } catch (e) { return s; } }
   function param(k) {
     var m = new RegExp("[?&]" + k + "=([^&#]*)").exec(location.search);
-    return m ? decodeURIComponent(m[1].replace(/\+/g, " ")) : "";
+    return m ? decodificar(m[1].replace(/\+/g, " ")) : "";
   }
   var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -198,12 +200,18 @@
       "</div>";
   }
 
-  function htmlFooter() {
-    var c = CFG.contacto || {}, r = CFG.redes || {};
-    var redes = ["instagram", "facebook", "linkedin", "youtube"].filter(function (k) { return r[k]; }).map(function (k) {
-      return '<a href="' + esc(r[k]) + '" target="_blank" rel="noopener" aria-label="' + k + '">' + ico(k) + "</a>";
+  /* Íconos de redes (pie y contacto): solo las que tienen dirección en config.js */
+  var REDES = { instagram: "Instagram", facebook: "Facebook", linkedin: "LinkedIn", youtube: "YouTube" };
+  function htmlRedes() {
+    var r = CFG.redes || {};
+    return Object.keys(REDES).filter(function (k) { return r[k]; }).map(function (k) {
+      return '<a href="' + esc(r[k]) + '" target="_blank" rel="noopener" aria-label="' + REDES[k] + '">' + ico(k) + "</a>";
     }).join("");
-    var cols = '<div class="ft-col"><h4>Productos y soluciones</h4><ul>' +
+  }
+
+  function htmlFooter() {
+    var c = CFG.contacto || {}, redes = htmlRedes();
+    var cols = '<div class="ft-col"><h3>Productos y soluciones</h3><ul>' +
       CAT.lineas.map(function (l) { return '<li><a href="' + urlLinea(l) + '">' + esc(l.nombre) + "</a></li>"; }).join("") +
       '<li><a href="productos.html">Buscador de productos</a></li></ul></div>';
     var cta = PAGINA === "contacto" ? "" :
@@ -222,7 +230,7 @@
             (redes ? '<div class="ft-redes">' + redes + "</div>" : "") +
           "</div>" +
           cols +
-          '<div class="ft-col"><h4>Compañía</h4><ul>' +
+          '<div class="ft-col"><h3>Compañía</h3><ul>' +
             '<li><a href="seiker.html">Seiker</a></li>' +
             '<li><a href="id.html">I+D</a></li>' +
             '<li><a href="contacto.html">Contacto</a></li>' +
@@ -430,15 +438,17 @@
      ---------------------------------------------------------- */
   var indice = null, resultados = [], sel = -1;
 
+  /* [título, dirección, texto que se muestra, otras palabras que también la encuentran] */
   var PAGINAS = [
-    ["Seiker", "seiker.html", "Quiénes somos. Fabricación, importación, investigación + desarrollo en fertilizantes y nutrición vegetal. Asesoramiento, respuesta 24 h, tecnología, sustentabilidad, financiación."],
-    ["I+D", "id.html", "Investigación y desarrollo, agronomía. Notas técnicas y preguntas frecuentes sobre fertilización líquida, boro en girasol, zinc en gramíneas y elección del calibre del caudalímetro."],
+    ["Seiker", "seiker.html", "Fabricación, importación, investigación + desarrollo en fertilizantes y nutrición vegetal. Asesoramiento, respuesta 24 h, tecnología, sustentabilidad, financiación.", "quiénes somos empresa nosotros"],
+    ["I+D", "id.html", "Investigación y desarrollo. Notas técnicas y preguntas frecuentes sobre fertilización líquida, boro en girasol, zinc en gramíneas y elección del calibre del caudalímetro.", "agronomía"],
     ["Cómo funciona un caudalímetro electromagnético", "caudalimetros.html#como-funciona", "Ley de Faraday, E = B · v · D. Medición sin partes móviles. Simulador de caudal y diámetro nominal."],
     ["Venta, instalación y reparación", "caudalimetros.html#servicio", "Servicio técnico de caudalímetros: venta, instalación, puesta en marcha, mantenimiento preventivo y correctivo, recalibración."],
     ["Usos industriales y agropecuarios", "caudalimetros.html#usos", "Aguas subterráneas, agua potable, efluentes, riego, industria alimentaria, química, minería e hidrocarburos, medición fiscal."],
     ["Buscador de productos", "productos.html", "Filtrá productos por línea, cultivo y aplicación."],
-    ["Contacto", "contacto.html", "Solicitá una cotización o asesoramiento técnico. Teléfono, email, dirección y horario."],
-    ["Política de privacidad", "privacidad.html", "Ley 25.326 de Protección de los Datos Personales."]
+    ["Contacto", "contacto.html", "Solicitá una cotización o asesoramiento técnico. Formulario, email y horario de atención.", "teléfono whatsapp dirección"],
+    ["Política de privacidad", "privacidad.html", "Qué datos recolectamos, para qué los usamos y qué cookies usa el sitio. Ley 25.326 de Protección de los Datos Personales."],
+    ["Términos y condiciones", "terminos.html", "Uso del sitio, información técnica de productos, propiedad intelectual y responsabilidad."]
   ];
 
   function armarIndice() {
@@ -465,7 +475,7 @@
         busca: norm(l.nombre + " " + l.resumen + " " + (l.beneficios || []).map(function (b) { return b.join(" "); }).join(" ")) });
     });
     PAGINAS.forEach(function (pg) {
-      indice.push({ tipo: "Página", titulo: pg[0], url: pg[1], texto: pg[2], busca: norm(pg[0] + " " + pg[2]) });
+      indice.push({ tipo: "Página", titulo: pg[0], url: pg[1], texto: pg[2], busca: norm(pg[0] + " " + pg[2] + " " + (pg[3] || "")) });
     });
   }
 
@@ -492,22 +502,25 @@
       return;
     }
     var palabras = term.split(/\s+/);
-    resultados = indice.map(function (e) {
+    var todos = indice.map(function (e) {
       var ok = palabras.every(function (w) { return e.busca.indexOf(w) >= 0 || norm(e.titulo).indexOf(w) >= 0; });
       if (!ok) return null;
       return { e: e, peso: (norm(e.titulo).indexOf(palabras[0]) >= 0 ? 0 : 1) + (e.tipo === "Página" ? .5 : 0) };
-    }).filter(Boolean).sort(function (a, b) { return a.peso - b.peso; }).slice(0, 8).map(function (o) { return o.e; });
+    }).filter(Boolean).sort(function (a, b) { return a.peso - b.peso; }).map(function (o) { return o.e; });
+    resultados = todos.slice(0, 8);
 
     if (!resultados.length) {
       cont.innerHTML = '<p class="sch-empty">No encontramos resultados para «' + esc(q) + '». ' +
         '<a href="contacto.html">Consultá a un asesor</a>.</p>';
       return;
     }
-    cont.innerHTML = '<p class="sch-hint">' + resultados.length + " resultado" + (resultados.length > 1 ? "s" : "") + "</p>" +
+    var hayMas = todos.slice(8).some(function (e) { return e.tipo === "Producto"; });
+    cont.innerHTML = '<p class="sch-hint">' + (todos.length > 8 ? "8 de " : "") + todos.length + " resultado" + (todos.length > 1 ? "s" : "") + "</p>" +
       resultados.map(function (e, i) {
         return '<a class="sch-it" data-i="' + i + '" href="' + esc(e.url) + '"><span class="tag">' + esc(e.tipo) + "</span>" +
           "<b>" + marca(esc(e.titulo)) + "</b><i>" + recorte(e.texto || "", palabras[0]) + "</i></a>";
-      }).join("");
+      }).join("") +
+      (hayMas ? '<p class="sch-mas"><a class="lnk" href="productos.html?q=' + encodeURIComponent(q.trim()) + '">Ver más en el buscador de productos' + ico("flecha") + "</a></p>" : "");
   }
 
   function initBuscar() {
@@ -782,7 +795,8 @@
       $$(".fl-g--corto", root).forEach(function (g) {
         if ($$(".ck input", g).slice(8).some(function (c) { return estado.cultivos.indexOf(c.value) >= 0; })) {
           g.classList.remove("fl-g--corto");
-          var b = $("[data-mas]", g); if (b) b.textContent = "Ver menos";
+          var b = $("[data-mas]", g);
+          if (b) { b.textContent = "Ver menos"; b.setAttribute("aria-expanded", "true"); }
         }
       });
       $$('input[name="linea"]', root).forEach(function (r) { r.checked = r.value === estado.linea; });
@@ -897,7 +911,7 @@
     var root = $("#ficha");
     if (!root) return;
     /* El id viene en ?id=...; también se acepta #id por si un visor recorta la consulta */
-    var p = producto(param("id")) || producto(decodeURIComponent(location.hash.slice(1)));
+    var p = producto(param("id")) || producto(decodificar(location.hash.slice(1)));
     if (!p) {
       root.innerHTML = '<section class="sec"><div class="wrap narrow txt-c">' +
         '<h1 class="h2">No encontramos ese producto</h1>' +
@@ -1000,7 +1014,7 @@
             "</div>" + (ap.length ? '<h3 class="h4">Aplicación</h3><div class="chips">' +
             ap.map(function (c) { return '<span class="chip">' + esc(c) + "</span>"; }).join("") + "</div>" : "") + "</div>"
           : '<div class="pd-asesor">' + ico("persona") + "<h3>¿Qué dosis usar en tu lote?</h3><p>Te ayudamos a definirla según cultivo, estado fenológico y análisis de suelo.</p>" +
-            '<a class="lnk" href="' + cotizar + '">Consultar a un agrónomo' + ico("flecha") + "</a></div>") + "</div>";
+            '<a class="lnk" href="' + cotizar + '&doc=info">Consultar a un agrónomo' + ico("flecha") + "</a></div>") + "</div>";
       }
       if (notas.length) html += '<div class="notas">' + notas.map(function (nt) {
         var cuerpo = Array.isArray(nt[1])
@@ -1018,14 +1032,14 @@
       }).join("") + "</ul>"]);
 
     secciones.push(["documentos", "Documentos",
-      '<p class="eyebrow">Documentos</p><h2 class="h2">Fichas y documentación</h2><div class="docs">' +
+      '<p class="eyebrow">Documentos</p><h2 class="h2">' + (p.enPreparacion ? "Ficha técnica en preparación" : "Fichas y documentación") + '</h2><div class="docs">' +
       (docs.length ? docs.map(function (d) {
         return '<a class="doc" href="' + esc(d.url) + '" target="_blank" rel="noopener">' + ico("doc") +
           "<span><b>" + esc(d.nombre) + "</b><small>PDF · abrir o descargar</small></span>" + ico("flecha") + "</a>";
       }).join("") : "") +
-      '<a class="doc" href="' + cotizar + '&doc=ficha">' + ico("mail") +
-        "<span><b>" + (docs.length ? "Pedir más información" : "Ficha técnica de " + esc(p.nombre)) + "</b>" +
-        "<small>Te la enviamos por email</small></span>" + ico("flecha") + "</a></div>"]);
+      '<a class="doc" href="' + cotizar + "&doc=" + (docs.length || p.enPreparacion ? "info" : "ficha") + '">' + ico("mail") +
+        "<span><b>" + (docs.length ? "Pedir más información" : (p.enPreparacion ? "Pedir información de " : "Ficha técnica de ") + esc(p.nombre)) + "</b>" +
+        "<small>" + (p.enPreparacion ? "Te respondemos por email" : "Te la enviamos por email") + "</small></span>" + ico("flecha") + "</a></div>"]);
 
     var relacionados = relacionadosDe(p);
     var folleto = docs[0];
@@ -1048,9 +1062,10 @@
             return "<div><dt>" + esc(d[0]) + "</dt><dd>" + esc(d[1]) + "</dd></div>";
           }).join("") + "</dl>" : "") +
           '<div class="btns">' +
-            '<a class="btn btn--pri" href="' + cotizar + '">Solicitar cotización' + ico("flecha") + "</a>" +
-            (folleto ? '<a class="btn btn--line" href="' + esc(folleto.url) + '" target="_blank" rel="noopener">Ver folleto PDF</a>'
-                     : '<a class="btn btn--line" href="#documentos">Ficha técnica</a>') +
+            (p.enPreparacion ? '<a class="btn btn--pri" href="' + cotizar + '&doc=info">Pedir información' + ico("flecha") + "</a>"
+              : '<a class="btn btn--pri" href="' + cotizar + '">Solicitar cotización' + ico("flecha") + "</a>" +
+                (folleto ? '<a class="btn btn--line" href="' + esc(folleto.url) + '" target="_blank" rel="noopener">Ver folleto PDF</a>'
+                         : '<a class="btn btn--line" href="#documentos">Ficha técnica</a>')) +
           "</div>" +
         "</div>" +
         '<div class="pd-img' + (p.imagen ? (p.logo ? " pd-img--logo" : " pd-img--foto") : "") + '">' + imagenDe(p) + "</div>" +
@@ -1090,7 +1105,7 @@
   function initLinea() {
     var root = $("#linea-page");
     if (!root) return;
-    var l = linea(param("id")) || linea(decodeURIComponent(location.hash.slice(1)));
+    var l = linea(param("id")) || linea(decodificar(location.hash.slice(1)));
     if (!l) {
       root.innerHTML = '<section class="sec"><div class="wrap narrow txt-c"><h1 class="h2">No encontramos esa línea</h1>' +
         '<a class="btn btn--pri" href="productos.html">Ir al buscador de productos' + ico("flecha") + "</a></div></section>";
@@ -1153,10 +1168,9 @@
     var pre = producto(param("producto"));
     if (pre) {
       sl.value = pre.linea; llenarProductos(); sp.value = pre.id;
-      var m = $("#f-msg");
-      if (m && !m.value) m.value = param("doc") === "ficha"
-        ? "Hola, quisiera recibir la ficha técnica de " + pre.nombre + "."
-        : "Hola, quisiera una cotización de " + pre.nombre + ".";
+      var m = $("#f-msg"), pedido = param("doc");
+      if (m && !m.value) m.value = "Hola, quisiera " + (pedido === "ficha" ? "recibir la ficha técnica de "
+        : pedido === "info" ? "recibir información sobre " : "una cotización de ") + pre.nombre + ".";
     }
 
     var c = CFG.contacto || {};
@@ -1171,7 +1185,7 @@
       if (String(ev.blockedURI || "").indexOf("formsubmit") >= 0) bloqueado = true;
     });
     var btn = $("#f-enviar"), btnTxt = btn ? $("span", btn) : null;
-    var avisos = { ok: $("#f-ok"), error: $("#f-error"), previa: $("#f-previa"), activar: $("#f-activar") };
+    var avisos = { ok: $("#f-ok"), error: $("#f-error"), previa: $("#f-previa") };
     function aviso(cual) {
       Object.keys(avisos).forEach(function (k) { if (avisos[k]) avisos[k].hidden = k !== cual; });
       if (avisos[cual]) avisos[cual].scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "nearest" });
@@ -1237,7 +1251,9 @@
       }).then(function (r) {
         return r.json().then(function (j) {
           if (r.ok && String(j.success) === "true") return "ok";
-          return /activ/i.test(j.message || "") ? "activar" : "error";   // FormSubmit sin activar
+          /* También pasa si FormSubmit está sin activar (ver LEEME): al visitante se le ofrece el mail */
+          if (window.console) console.warn("FormSubmit:", j.message);
+          return "error";
         }, function () { return "error"; });
       }).then(function (res) {
         if (res === "ok") { f.reset(); llenarProductos(); }
@@ -1255,13 +1271,8 @@
       el.textContent = textoContacto(k, v);
       if (el.tagName === "A") el.setAttribute("href", hrefContacto(k, v));
     });
-    var r = CFG.redes || {}, cajaRedes = $("[data-cfg-redes]");
-    if (cajaRedes) {
-      var links = ["instagram", "facebook", "linkedin", "youtube"].filter(function (k) { return r[k]; }).map(function (k) {
-        return '<a href="' + esc(r[k]) + '" target="_blank" rel="noopener" aria-label="' + k + '">' + ico(k) + "</a>";
-      }).join("");
-      if (links) { $(".ci-redes", cajaRedes).innerHTML = links; cajaRedes.hidden = false; }
-    }
+    var cajaRedes = $("[data-cfg-redes]"), links = htmlRedes();
+    if (cajaRedes && links) { $(".ci-redes", cajaRedes).innerHTML = links; cajaRedes.hidden = false; }
   }
 
   /* ----------------------------------------------------------

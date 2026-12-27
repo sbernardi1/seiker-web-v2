@@ -344,6 +344,7 @@
       id: "foz-vio",
       linea: "fertilizantes",
       nombre: "FozVio O+",
+      enPreparacion: true,            // sin ficha técnica todavía: la web ofrece "Pedir información"
       bajada: "Próximamente",
       tipo: "Fertilizante",
       resumen: "Nuevo desarrollo de la familia Vio. Estamos preparando su ficha técnica: consultanos por composición, dosis y disponibilidad.",
