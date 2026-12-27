@@ -1257,11 +1257,11 @@
 
       if (!servicio || !window.fetch) { aviso("error"); return; }   // sin servicio: aviso con el mail
       enviando(true);
-      /* FormSubmit a veces tarda: a los 10 segundos se avisa y se sigue esperando; a los 90 se corta
-         y se ofrece el mail. Así nunca queda en "Enviando…" sin explicación. */
+      /* FormSubmit a veces tarda (hubo envíos correctos de 99 segundos): a los 10 se avisa y se sigue
+         esperando; a los 2 minutos se corta y se ofrece el mail. Nunca queda en "Enviando…" sin explicación. */
       var corte = window.AbortController ? new AbortController() : null;
       var demora = setTimeout(function () { aviso("demora"); }, 10000);
-      var limite = setTimeout(function () { if (corte) corte.abort(); }, 90000);
+      var limite = setTimeout(function () { if (corte) corte.abort(); }, 120000);
       function llego() { clearTimeout(demora); clearTimeout(limite); }
       fetch("https://formsubmit.co/ajax/" + (CFG.formularioClave || c.email), {
         method: "POST",

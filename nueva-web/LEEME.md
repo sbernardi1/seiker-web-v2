@@ -152,8 +152,8 @@ en `assets/js/config.js` con `formulario: "formsubmit"`.
   vez; desde ahí las consultas llegan solas, con los datos en una tabla y "Responder" va
   directo al visitante.
 - **Si el envío demora** más de 10 segundos, el visitante ve un aviso y la web sigue
-  esperando. **Si falla** (sin conexión, servicio caído, sin activar o sin respuesta en 90
-  segundos), ve un aviso con el mail y un enlace que abre su correo con la consulta ya escrita.
+  esperando. **Si falla** (sin conexión, servicio caído, sin activar o sin respuesta en 2
+  minutos), ve un aviso con el mail y un enlace que abre su correo con la consulta ya escrita.
 - **Spam:** un campo oculto que las personas no ven frena a la mayoría de los robots, y
   `formularioClave` (el código del mail de activación) evita mostrar el mail en el código.
 - En la vista previa de claude.ai el envío no funciona (bloquea conexiones externas):
@@ -161,5 +161,5 @@ en `assets/js/config.js` con `formulario: "formsubmit"`.
 
 ## Después de cambiar algo
 
-Si el hosting muestra la versión vieja, cambiá el número `?v=20261229` de los
+Si el hosting muestra la versión vieja, cambiá el número `?v=20261230` de los
 `<script>` y del `<link>` de estilos en las páginas (por ejemplo, a la fecha del día).
