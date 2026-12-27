@@ -432,7 +432,7 @@
       ],
       color: "#E8821E",
       imagen: "assets/img/productos/starter-more.webp",
-      documentos: [{ nombre: "Folleto Starter More", url: "docs/starter-plus.pdf" }],
+      documentos: [{ nombre: "Folleto Starter More", url: "docs/starter-more.pdf" }],
       relacionados: ["oleo-plus"],
       destacado: true
     },
@@ -513,7 +513,7 @@
       ],
       color: "#E8821E",
       imagen: "assets/img/productos/nitron-more.webp",
-      documentos: [{ nombre: "Folleto Nitron More", url: "docs/mastermins-plus.pdf" }],
+      documentos: [{ nombre: "Folleto Nitron More", url: "docs/nitron-more.pdf" }],
       relacionados: ["oleo-plus"],
       destacado: true
     },
@@ -583,7 +583,7 @@
       ],
       color: "#E8821E",
       imagen: "assets/img/productos/bore-more.webp",
-      documentos: [{ nombre: "Folleto Bore More", url: "docs/nitrate-balancer.pdf" }],
+      documentos: [{ nombre: "Folleto Bore More", url: "docs/bore-more.pdf" }],
       relacionados: ["kintal-more"],
       destacado: true
     },
@@ -651,7 +651,7 @@
       ],
       color: "#E8821E",
       imagen: "assets/img/productos/kintal-more.webp",
-      documentos: [{ nombre: "Folleto Kintal More", url: "docs/harvest-more.pdf" }],
+      documentos: [{ nombre: "Folleto Kintal More", url: "docs/kintal-more.pdf" }],
       relacionados: ["bore-more"],
       destacado: true
     },
@@ -772,7 +772,7 @@
       ],
       color: "#E8821E",
       imagen: "assets/img/productos/oleo-plus.webp",
-      documentos: [{ nombre: "Folleto Oleo Plus", url: "docs/naturl-oleo.pdf" }],
+      documentos: [{ nombre: "Folleto Oleo Plus", url: "docs/oleo-plus.pdf" }],
       relacionados: ["starter-more", "nitron-more"],
       destacado: true
     },

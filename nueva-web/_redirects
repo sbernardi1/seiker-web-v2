@@ -2,3 +2,10 @@
 /quienes-somos.html  /seiker  301
 /agronomia           /id      301
 /agronomia.html      /id      301
+
+# Folletos con los nombres anteriores de los productos
+/docs/starter-plus.pdf      /docs/starter-more.pdf  301
+/docs/mastermins-plus.pdf   /docs/nitron-more.pdf   301
+/docs/nitrate-balancer.pdf  /docs/bore-more.pdf     301
+/docs/harvest-more.pdf      /docs/kintal-more.pdf   301
+/docs/naturl-oleo.pdf       /docs/oleo-plus.pdf     301
