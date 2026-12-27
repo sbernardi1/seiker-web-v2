@@ -166,16 +166,16 @@
         t.textContent = "Sin flujo no hay tensión inducida: el equipo lee cero real, sin deriva.";
       } else if (v < RANGO.baja) {
         d.className = "diag baja"; b.textContent = "Velocidad baja";
-        t.textContent = "Por debajo de 1 m/s la señal es débil. Convendría un diámetro menor para este caudal.";
+        t.textContent = "Por debajo de 1 m/s la señal es débil. Conviene un diámetro menor para este caudal.";
       } else if (v <= RANGO.optima) {
         d.className = "diag ok"; b.textContent = "Rango óptimo";
         t.textContent = "Velocidad dentro de 1–3 m/s. Calibre bien dimensionado.";
       } else if (v <= RANGO.alta) {
         d.className = "diag alta"; b.textContent = "Velocidad alta";
-        t.textContent = "Mide correctamente, pero por encima de 3 m/s el liner se desgasta antes. Evaluar un diámetro mayor.";
+        t.textContent = "Mide correctamente, pero por encima de 3 m/s el liner se desgasta antes. Conviene evaluar un diámetro mayor.";
       } else {
         d.className = "diag alta"; b.textContent = "Fuera de rango";
-        t.textContent = "Más de 5 m/s acelera la erosión del liner y los electrodos. Recomendado subir de diámetro.";
+        t.textContent = "Por encima de 5 m/s se acelera la erosión del liner y los electrodos. Conviene subir de diámetro.";
       }
     }
 

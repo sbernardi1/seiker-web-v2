@@ -25,7 +25,7 @@
    Sumá un bloque en "lineas" con un id nuevo y usá ese id en el
    campo "linea" de sus productos. Aparece sola en el menú y en
    los filtros. Si querés que tenga página propia, poné en
-   "pagina" el archivo .html; si no, se usa el buscador filtrado.
+   "pagina" el archivo .html; si no, se arma sola en linea.html.
 
    Sin import/export a propósito: así funciona abriendo el
    archivo directo en el navegador, por FTP o en cualquier hosting.
@@ -93,8 +93,8 @@
       beneficios: [
         ["Sin partes móviles", "Nada se interpone en el caño: no hay desgaste mecánico ni obstrucciones."],
         ["IP68", "Grado de protección para trabajar sumergido o a la intemperie."],
-        ["Transmisión remota", "Data logger en tarjeta SD y comunicación GPRS / RS485."],
-        ["Garantía 5 años", "Respaldo extendido, con servicio técnico propio."]
+        ["Transmisión remota", "Data logger con tarjeta SD y comunicación GPRS / RS485."],
+        ["Garantía de 5 años", "Respaldo extendido, con servicio técnico propio."]
       ]
     }
   ];
@@ -108,7 +108,7 @@
     "Comunicación GPRS / RS485",
     "Alimentación solar o por baterías",
     "Software de análisis incluido",
-    "Sin partes móviles: sin desgaste ni obstrucciones"
+    "Sin partes móviles: sin desgaste mecánico ni obstrucciones"
   ];
   // REVISAR (B1): un electromagnético mide caudal por inducción. ¿Conductividad, nivel y presión son mediciones propias, sensores adicionales u opcionales?
   var CAUDA_MIDE = ["Caudal", "Conductividad", "Nivel", "Presión"];
@@ -133,7 +133,6 @@
       tipo: "Caudalímetro electromagnético",
       resumen: resumen,
       descripcion: [
-        resumen,
         "Mide caudal, conductividad, nivel y presión con transmisión remota de datos. " +
         "El líquido conductivo atraviesa un campo magnético y genera una tensión proporcional " +
         "a su velocidad (ley de Faraday): no hay piezas dentro del caño que se gasten o se traben."
@@ -168,15 +167,15 @@
       linea: "fertilizantes",
       nombre: "NitroSol",
       antes: "NITROMIX NS",
-      bajada: "Nitrógeno + Azufre",
+      bajada: "Nitrógeno + azufre",
       tipo: "Fertilizante líquido",
       resumen: "Fertilizante líquido nitrogenado y azufrado, de formulación equivalente 26-0-0-7,5 S. Bajas pérdidas por volatilización y distribución uniforme.",
       descripcion: [
-        "NitroSol es un fertilizante líquido nitrogenado y azufrado, de formulación equivalente 26-0-0-7,5 S: una solución de nitrógeno ureico, amoniacal y nítrico, más azufre."
+        "NitroSol es una solución de nitrógeno ureico, amoniacal y nítrico, más azufre."
       ],
       // REVISAR (B4): NitroSol, NitroSol Zn y NitroSol B comparten N 26%, pH 6,5 y dosis 100–300 l/ha (el S 7,5% ya está confirmado).
       composicion: [["N", "26%", "Ureico, amoniacal y nítrico"], ["S", "7,5%", "Azufre"], ["pH", "6,5"], ["Densidad", "1,26"]],
-      dosis: "100 – 300 l/ha",
+      dosis: "100–300 l/ha",
       cultivos: ["Trigo", "Cebada", "Maíz", "Sorgo", "Girasol"],   // sin soja ni alfalfa: las leguminosas fijan su propio nitrógeno
       aplicacion: ["Chorreado en superficie", "Fertirriego", "Aplicación motriz"],
       tituloBeneficios: "Características",
@@ -197,15 +196,15 @@
       linea: "fertilizantes",
       nombre: "NitroSol Zn",
       antes: "NITROMIX Zn",
-      bajada: "Con Zinc quelado",
+      bajada: "Con zinc quelado",
       tipo: "Fertilizante líquido",
-      resumen: "Micronutriente esencial para gramíneas. Favorece la síntesis de proteínas, la floración y el cuaje de granos. Maximiza el rendimiento.",
+      resumen: "Aporta zinc quelado, micronutriente esencial para las gramíneas. Favorece la síntesis de proteínas, la floración y el cuaje de granos. Maximiza el rendimiento.",
       descripcion: [
         "NitroSol Zn suma zinc quelado a la base de nitrógeno y azufre. El zinc es un micronutriente esencial para las gramíneas.",
         "Favorece la síntesis de proteínas, la floración y el cuaje de granos, con el objetivo de maximizar el rendimiento."
       ],
       composicion: [["N", "26%"], ["S", "7,5%"], ["Zn", "0,5%"], ["pH", "6,5"]],
-      dosis: "100 – 300 l/ha",
+      dosis: "100–300 l/ha",
       cultivos: ["Maíz", "Sorgo", "Trigo"],
       aplicacion: [],
       beneficios: [
@@ -225,15 +224,15 @@
       linea: "fertilizantes",
       nombre: "NitroSol B",
       antes: "NITROMIX B",
-      bajada: "Con Boro",
+      bajada: "Con boro",
       tipo: "Fertilizante líquido",
-      resumen: "Especial para girasol. A la siembra asegura emergencia uniforme y desarrollo radicular. En aplicación tardía, floración homogénea y llenado de granos.",
+      resumen: "Especial para girasol. A la siembra, asegura una emergencia uniforme y un buen desarrollo radicular. En aplicación tardía, favorece una floración homogénea y el llenado de granos.",
       descripcion: [
         "NitroSol B incorpora boro a la base de nitrógeno y azufre y está pensado especialmente para girasol.",
-        "Aplicado a la siembra asegura una emergencia uniforme y un buen desarrollo radicular. En aplicación tardía acompaña una floración homogénea y el llenado de granos."
+        "Aplicado a la siembra, asegura una emergencia uniforme y un buen desarrollo radicular. En aplicación tardía, acompaña una floración homogénea y el llenado de granos."
       ],
       composicion: [["N", "26%"], ["S", "7,5%"], ["B", "0,5%"], ["pH", "6,5"]],
-      dosis: "100 – 300 l/ha",
+      dosis: "100–300 l/ha",
       cultivos: ["Girasol", "Canola"],
       aplicacion: [],
       beneficios: [
@@ -254,8 +253,8 @@
       nombre: "NitroVio O+",
       antes: "NITROMIX PLUS",
       bajada: "Base orgánica",
-      tipo: "Fertilizante líquido orgánico",
-      resumen: "Combinación de nutrientes orgánicos y sales convencionales. Alta eficiencia por bajo tamaño molecular: incorporación inmediata al suelo y reducción de la volatilización.",
+      tipo: "Fertilizante líquido de base orgánica",
+      resumen: "Combinación de nutrientes orgánicos y sales convencionales. Alta eficiencia por su bajo tamaño molecular: incorporación inmediata al suelo y reducción de la volatilización.",
       descripcion: [
         "NitroVio O+ combina nutrientes de origen orgánico con sales convencionales.",
         "Su bajo tamaño molecular le da alta eficiencia: se incorpora de inmediato al suelo y reduce la volatilización."
@@ -280,15 +279,15 @@
       id: "foz-sol",
       linea: "fertilizantes",
       nombre: "FozSol",
-      bajada: "Nitrógeno + Fósforo + Azufre",
+      bajada: "Nitrógeno + fósforo + azufre",
       tipo: "Fertilizante líquido",
-      resumen: "Fertilizante de base fosforado líquido que cubre de forma balanceada las necesidades nutricionales de los cultivos en sus distintas etapas de desarrollo.",
+      resumen: "Fertilizante líquido de base fosforada que cubre de forma balanceada las necesidades nutricionales de los cultivos en sus distintas etapas de desarrollo.",
       descripcion: [
-        "FozSol es un fertilizante de base fosforado líquido que cubre de forma balanceada las necesidades nutricionales de los cultivos en las distintas etapas de desarrollo.",
+        "FozSol es un fertilizante líquido de base fosforada que aporta fósforo, nitrógeno y azufre, 100% soluble en agua.",
         "Sus dos formulaciones permiten una rápida disponibilidad y absorción, con menor volatilidad y mayor aprovechamiento por parte del cultivo."
       ],
       frase: "Fósforo: el nutriente que almacena y transfiere la energía dentro de la planta",
-      composicion: [["N", "6 – 16%", "Nitrógeno · según formulación"], ["P", "8 – 9,5%", "Fósforo · según formulación"], ["S", "6%", "Azufre"]],
+      composicion: [["N", "6–16%", "Nitrógeno · según formulación"], ["P", "8–9,5%", "Fósforo · según formulación"], ["S", "6%", "Azufre"]],
       /* Tabla de la ficha técnica: una columna por formulación */
       formulaciones: {
         titulo: "Formulaciones",
@@ -304,16 +303,16 @@
         pie: "Nutrientes expresados en % p/p."
       },
       // REVISAR (B7): rango general 60–180 frente a la guía (cereales y oleaginosas 90–180, pasturas 60–120). Parece la unión de los rangos.
-      dosis: "60 – 180 l/ha según cultivo",
+      dosis: "60–180 l/ha según cultivo",
       cultivos: ["Maíz", "Trigo", "Sorgo", "Cebada", "Girasol", "Pasturas"],   // la ficha dice cereales, oleaginosas y pasturas
       aplicacion: ["Cobertura total", "Chorreado entre surcos"],
       guia: [{
         titulo: "Dosis recomendada",
         columnas: ["Cultivo", "Dosis"],
         filas: [
-          ["Cereales", "90 – 180 l/ha"],
-          ["Oleaginosas", "90 – 180 l/ha"],
-          ["Pasturas", "60 – 120 l/ha"]
+          ["Cereales", "90–180 l/ha"],
+          ["Oleaginosas", "90–180 l/ha"],
+          ["Pasturas", "60–120 l/ha"]
         ]
       }, {
         titulo: "Momento de aplicación",
@@ -379,9 +378,9 @@
       ],
       // REVISAR (B10): claim "absorción cercana al 100%" (también en "Cómo actúa").
       frase: "Micronutrientes protegidos, absorción cercana al 100%",
-      composicion: [["Zinc (Zn)", "5%", "≈ 65 g/L"], ["Manganeso (Mn)", "3%", "≈ 39 g/L"], ["Cobre (Cu)", "0,5%", "≈ 6,5 g/L"], ["Boro (B)", "0,5%", "≈ 6,5 g/L"]],
-      propiedades: [["Formulación", "Líquido, quelatado"], ["Densidad", "1,3 g/ml"], ["pH", "7,9"], ["Aplicación", "Foliar · semilla · fertirriego"], ["Envase", "Bidón 5 L"]],
-      presentacion: "Bidón 5 L",
+      composicion: [["Zinc (Zn)", "5%", "≈ 65 g/l"], ["Manganeso (Mn)", "3%", "≈ 39 g/l"], ["Cobre (Cu)", "0,5%", "≈ 6,5 g/l"], ["Boro (B)", "0,5%", "≈ 6,5 g/l"]],
+      propiedades: [["Formulación", "Líquido, quelatado"], ["Densidad", "1,3 g/ml"], ["pH", "7,9"], ["Aplicación", "Foliar · semilla · fertirriego"], ["Envase", "Bidón de 5 litros"]],
+      presentacion: "Bidón de 5 litros",
       dosis: "2–4 l/ha en extensivos",
       cultivos: ["Maíz", "Trigo", "Cebada", "Avena", "Arroz", "Soja", "Poroto", "Arveja", "Lenteja", "Papa", "Frutales", "Olivo", "Nogal", "Hortalizas", "Ajo", "Cebolla"],
       aplicacion: ["Foliar", "Tratamiento de semilla", "Fertirriego"],
@@ -389,8 +388,8 @@
         ["Zinc disponible", "Aporta zinc rápidamente disponible para la planta."],
         ["Equilibrio", "Suministra micronutrientes de forma equilibrada."],
         ["Macollaje", "Favorece el macollaje y la sanidad del cultivo."],
-        // REVISAR (B5): Starter More no declara N en su composición; el título "Más nitrógeno" puede leerse como que lo aporta.
-        ["Más nitrógeno", "Complementa y potencia la fertilización nitrogenada."],
+        // Starter More no aporta nitrógeno: potencia el que se fertiliza (así lo dice también el folleto)
+        ["Potencia el nitrógeno", "Complementa y potencia la fertilización nitrogenada."],
         ["Rendimiento", "Contribuye al logro de altos rendimientos."],
         ["Hojas activas", "Hojas más verdes y fotosintéticamente activas."],
         ["Desarrollo", "Favorece el desarrollo vegetativo de la planta."],
@@ -414,16 +413,16 @@
           ["Trigo · Cebada · Avena", "2–4 l/ha", "1 a 2 aplicaciones durante el macollaje"],
           ["Arroz", "1–1,5 l/100 kg", "Tratamiento a la semilla"],
           ["Arroz", "2–4 l/ha", "1 a 2 aplicaciones durante el macollaje"],
-          ["Soja", "3 l/ha", "1 a 2 aplicaciones a los 20 y 45 días post emergencia"],
-          ["Poroto · Arveja · Lenteja", "2–3 l/ha", "1 a 2 aplicaciones desde los 20–25 días post emergencia"],
+          ["Soja", "3 l/ha", "1 a 2 aplicaciones a los 20 y 45 días de la emergencia"],
+          ["Poroto · Arveja · Lenteja", "2–3 l/ha", "1 a 2 aplicaciones desde los 20–25 días de la emergencia"],
           ["Papa", "2–4 l/ha", "Desde tuberización en adelante, según requerimiento"],
           ["Frutales y hortícolas"],
-          ["Frutales en general", "3–5 l/ha", "4 aplic./año: brotación, prefloración, post cuaje y post cosecha"],
-          ["Olivo", "3–5 l/ha", "4 aplic./año: inicio de floración, crecimiento de fruto y post cosecha"],
+          ["Frutales en general", "3–5 l/ha", "4 aplic./año: brotación, prefloración, poscuaje y poscosecha"],
+          ["Olivo", "3–5 l/ha", "4 aplic./año: inicio de floración, crecimiento de fruto y poscosecha"],
           ["Nogal (plantas jóvenes)", "350 ml/100 l agua", "3 aplicaciones c/15 días en etapas de máximo crecimiento"],
           ["Nogal (adultas)", "3–5 l/ha", "Yema hinchada, formación de racimos y/o correctivas"],
-          ["Hortalizas en general", "300 ml/100 l agua", "4 aplic. c/7 días, desde la 1ª aplicación de defensivos"],
-          ["Ajo · Cebolla", "300 ml/100 l agua", "4 aplic. c/7 días, desde la 1ª aplicación de defensivos"]
+          ["Hortalizas en general", "300 ml/100 l agua", "4 aplic. c/7 días, desde la primera aplicación de defensivos"],
+          ["Ajo · Cebolla", "300 ml/100 l agua", "4 aplic. c/7 días, desde la primera aplicación de defensivos"]
         ],
         pie: "Complemento, no sustituto, de la fertilización de base al suelo. Consultá a tu ingeniero agrónomo."
       }],
@@ -451,13 +450,13 @@
       ],
       frase: "Entender lo que el cultivo pide y dárselo en una sola pasada",
       composicion: [
-        ["Nitrógeno (N)", "10%", "≈ 140 g/L"], ["Potasio (K)", "4,9%", "≈ 69 g/L · soluble"], ["Zinc (Zn)", "4%", "≈ 56 g/L"],
-        ["Manganeso (Mn)", "2%", "≈ 28 g/L"], ["Fósforo (P)", "1,7%", "≈ 24 g/L · asimilable"], ["Magnesio (Mg)", "1%", "≈ 14 g/L"],
-        ["Azufre (S)", "1%", "≈ 14 g/L"], ["Boro (B)", "0,5%", "≈ 7 g/L"], ["Molibdeno (Mo)", "0,05%", "≈ 0,7 g/L"]
+        ["Nitrógeno (N)", "10%", "≈ 140 g/l"], ["Potasio (K)", "4,9%", "≈ 69 g/l · soluble"], ["Zinc (Zn)", "4%", "≈ 56 g/l"],
+        ["Manganeso (Mn)", "2%", "≈ 28 g/l"], ["Fósforo (P)", "1,7%", "≈ 24 g/l · asimilable"], ["Magnesio (Mg)", "1%", "≈ 14 g/l"],
+        ["Azufre (S)", "1%", "≈ 14 g/l"], ["Boro (B)", "0,5%", "≈ 7 g/l"], ["Molibdeno (Mo)", "0,05%", "≈ 0,7 g/l"]
       ],
       // REVISAR (B6): pH 1,8 (Nitron More) frente a 7,9 (Starter More). ¿Es correcto?
-      propiedades: [["Densidad", "1,4 g/ml"], ["pH", "1,8"], ["Aspecto", "Líquido marrón, no inflamable"], ["Envase", "Bidón 5 L"]],
-      presentacion: "Bidón 5 L",
+      propiedades: [["Densidad", "1,4 g/ml"], ["pH", "1,8"], ["Aspecto", "Líquido marrón, no inflamable"], ["Envase", "Bidón de 5 litros"]],
+      presentacion: "Bidón de 5 litros",
       dosis: "2–6 l/ha en extensivos",
       cultivos: ["Maíz", "Trigo", "Cebada", "Arroz", "Soja", "Maní", "Girasol", "Poroto", "Garbanzo", "Arveja", "Algodón", "Alfalfa", "Pasturas", "Papa",
                  "Cítricos", "Vid", "Pera", "Manzana", "Ciruela", "Cereza", "Durazno", "Damasco", "Olivo", "Ajo", "Cebolla", "Tomate", "Melón", "Sandía"],
@@ -501,7 +500,7 @@
           ["Pera · Manzana", "250–300 ml/100 l", "3 aplicaciones al año"],
           ["Ciruela · Cereza", "150–200 ml/100 l", "3 aplicaciones al año"],
           ["Durazno · Damasco", "250–300 ml/100 l", "3 aplicaciones al año"],
-          ["Olivo", "500 cm³/100 l · 5 l/ha", "Jóvenes: quincenal desde plantación · Adultas: 3 aplic./año"],
+          ["Olivo", "500 ml/100 l · 5 l/ha", "Jóvenes: quincenal desde plantación · Adultas: 3 aplic./año"],
           ["Ajo · Cebolla", "300–350 ml/100 l", "Cada 15 días desde estados vegetativos tempranos"],
           ["Tomate", "400–500 ml/100 l", "Cada 7–10 días durante todo el ciclo"],
           ["Melón · Sandía", "300–400 ml/100 l", "Cada 7–10 días desde estados vegetativos tempranos"]
@@ -523,7 +522,7 @@
       antes: "Nitrate Balancer",          // nombre anterior: los links viejos y la búsqueda lo siguen encontrando
       linea: "nutricion",
       nombre: "Bore More",
-      bajada: "Balance fuente / sumidero",
+      bajada: "Balance fuente/sumidero",
       tipo: "Fertilizante líquido foliar",
       resumen: "Regula el crecimiento vegetativo y lleva los asimilados desde las hojas hacia tubérculos, frutos y órganos de reserva.",
       descripcion: [
@@ -571,7 +570,7 @@
           ["Frutales"],
           ["Pera · Manzana", "6 l/ha", "Poscosecha"],
           ["Vid", "5 l/ha", "Poscosecha, con 5–10% de hojas amarillas"],
-          ["Frutales de hoja caduca*", "4–6 l/ha", "Desde la 1ª quincena de abril, cuando baja la temperatura, se acorta el fotoperíodo y las hojas empiezan a amarillear. Repetir cada 15 días, hasta 3 aplicaciones"],
+          ["Frutales de hoja caduca*", "4–6 l/ha", "Desde la primera quincena de abril, cuando baja la temperatura, se acorta el fotoperíodo y las hojas empiezan a amarillear. Repetir cada 15 días, hasta 3 aplicaciones"],
           ["Frutilla", "2–4 l/ha", "Para controlar el exceso de vigor; repetir cada 15 días si es necesario"],
           ["Palto", "4–5 l/ha", "En floración"]
         ],
@@ -597,14 +596,14 @@
       tipo: "Fertilizante soluble en polvo",
       resumen: "Fertilizante en polvo 100% soluble, alto en potasio, que moviliza los azúcares hacia frutos y órganos de reserva.",
       descripcion: [
-        "Kintal More es un fertilizante concentrado en polvo de fórmula 5-5-45, 100% soluble en agua, para aplicación foliar, riego tecnificado o localizado al suelo.",
-        "Está formulado para movilizar los azúcares de las hojas hacia los frutos y órganos de almacenamiento durante el crecimiento y el llenado, aumentando el rendimiento y la calidad."
+        "Kintal More es un fertilizante concentrado en polvo de fórmula 5-5-45, 100% soluble en agua, para aplicación foliar, por riego tecnificado o localizada al suelo.",
+        "Está formulado para movilizar los azúcares de las hojas hacia los frutos y órganos de almacenamiento durante el crecimiento y el llenado, y así aumentar el rendimiento y la calidad."
       ],
       frase: "Lo que la hoja produce, el fruto lo cosecha",
       composicion: [["Nitrógeno (N)", "5%", "Nitrógeno total, sin nitratos"], ["Fósforo (P₂O₅)", "5%", "2,1% de fósforo asimilable (P)"], ["Potasio (K₂O)", "45%", "37,4% de potasio soluble (K)"]],   // 45% K₂O × 0,830 = 37,35% K
       // REVISAR: 5% P₂O₅ × 0,436 = 2,18% P (redondeado da 2,2%); la ficha dice 2,1%.
-      propiedades: [["Micronutrientes", "Zn 0,1% · Cu 0,05% · B 0,02% · Co 0,001%"], ["Trazas", "Mn y Mo"], ["Formulación", "Polvo soluble, azul"], ["Envase", "Bolsa 25 kg"]],
-      presentacion: "Bolsa 25 kg",
+      propiedades: [["Micronutrientes", "Zn 0,1% · Cu 0,05% · B 0,02% · Co 0,001%"], ["Trazas", "Mn y Mo"], ["Formulación", "Polvo soluble, azul"], ["Envase", "Bolsa de 25 kg"]],
+      presentacion: "Bolsa de 25 kg",
       envase: "bolsa",
       dosis: "3–5 kg/ha",
       cultivos: ["Papa", "Ajo", "Vid", "Pera", "Manzana", "Cebolla", "Algodón", "Naranja", "Mandarina", "Frutales", "Olivo", "Hortalizas", "Pasturas", "Caña de azúcar"],
@@ -629,7 +628,7 @@
       },
       guia: [{
         titulo: "Dosis por cultivo",
-        columnas: ["Cultivo", "Dosis", "Momento de aplicación"],
+        columnas: ["Cultivo", "Dosis", "Momento y observaciones"],
         filas: [
           ["Papa (Cuyo)", "5 kg/ha", "60 y 40 días antes de cosecha"],
           ["Vid", "5 kg/ha", "45 y 30 días antes de cosecha"],
@@ -661,13 +660,13 @@
       antes: "Nitroplus 18",          // nombre anterior: los links viejos y la búsqueda lo siguen encontrando
       linea: "nutricion",
       nombre: "Nitroplus M",
-      bajada: "Nitrógeno amínico + Calcio",
+      bajada: "Nitrógeno amínico + calcio",
       tipo: "Fertilizante foliar",
       // REVISAR (B10): claims "100% de eficiencia en el uso del nitrógeno" y "sin pérdidas por volatilización ni lixiviación" (resumen, descripción y beneficios).
-      resumen: "Aplicación foliar con una combinación exclusiva de nitrógeno amínico y calcio. Alcanza 100% de eficiencia en el uso del nitrógeno aplicado.",
+      resumen: "Aplicación foliar con una combinación exclusiva de nitrógeno amínico y calcio. Alcanza el 100% de eficiencia en el uso del nitrógeno aplicado.",
       descripcion: [
         "Nitroplus M es un fertilizante de aplicación foliar con una combinación exclusiva de nitrógeno amínico y calcio.",
-        "Alcanza el 100% de eficiencia en el uso del nitrógeno aplicado, eliminando las pérdidas por volatilización y lixiviación."
+        "Alcanza el 100% de eficiencia en el uso del nitrógeno aplicado y elimina las pérdidas por volatilización y lixiviación."
       ],
       composicion: [["N", "18%"], ["Ca", "7%"]],          // la vía foliar va en "aplicacion"
       dosis: "10 l/ha en trigo y cebada",
@@ -710,16 +709,16 @@
         "Funciona como adhesivo antievaporante para herbicidas, insecticidas, acaricidas y fungicidas. También está registrado como insecticida/acaricida."
       ],
       frase: "Lo que se aplica, se queda donde tiene que estar",
-      // REVISAR (B8): 85 g por cada 100 cm³ es p/v; 93% p/p × 0,92 g/cm³ ≈ 85 g/100 cm³. ¿Corregir la unidad a p/v?
-      composicion: [["Aceite de soja", "93%", "85 g por cada 100 cm³ · p/p"], ["Dosis general", "0,5% v/v", "en todos los cultivos"]],
+      // 93% es p/p y 85 g por cada 100 cm³ es p/v: son el mismo dato (93% × 0,92 g/cm³ ≈ 85 g/100 cm³)
+      composicion: [["Aceite de soja", "93% p/p", "85 g por cada 100 cm³"], ["Dosis general", "0,5% v/v", "en todos los cultivos"]],
       tituloComposicion: "Composición y dosis",
-      propiedades: [["Emulsionante", "c.s.p. 100 cm³"], ["Densidad", "0,916–0,922 g/cm³"], ["Clase · inflamabilidad", "IV · 3ª categoría"], ["Envase", "Bidón 20 L"]],
-      presentacion: "Bidón 20 L",
+      propiedades: [["Emulsionante", "c.s.p. 100 cm³"], ["Densidad", "0,916–0,922 g/cm³"], ["Clase · inflamabilidad", "IV · 3.ª categoría"], ["Envase", "Bidón de 20 litros"]],
+      presentacion: "Bidón de 20 litros",
       dosis: "0,5% v/v (dosis general)",
-      // REVISAR: son los cultivos del uso como insecticida/acaricida (manzano y mandarina, tabla de abajo).
-      // Como coadyuvante la ficha dice "en todos los cultivos". Se escriben como en el resto del catálogo
-      // (Manzana, Mandarina) para que el filtro del buscador no duplique opciones.
+      // Son los cultivos del uso como insecticida/acaricida (manzano y mandarina, tabla de abajo). Se escriben
+      // como en el resto del catálogo (Manzana, Mandarina) para que el filtro del buscador no duplique opciones.
       cultivos: ["Manzana", "Mandarina"],
+      cultivosTexto: "Todos, como coadyuvante · Manzano y mandarina, como insecticida / acaricida",
       aplicacion: ["Pulverización"],
       beneficios: [
         ["Mejor emulsión", "Mejora la emulsión del caldo de aplicación."],
@@ -780,16 +779,16 @@
 
     /* ─────────── AGROPRECISIÓN: CAUDALÍMETROS Y EQUIPOS DE RIEGO ─────────── */
     // REVISAR (B2): presión nominal por serie 10 / 20 / 40 / 60 / 100 kg/cm². Confirmar valores y unidad.
-    serie("s150",  "Caudalímetro S150",  "10 kg/cm²",  "PU / Teflon", "AISI 316L",        "±0,25%",
-      "La serie de mayor precisión de la línea: ±0,25%. Presión nominal de 10 kg/cm², liner de PU o Teflon y electrodos de acero inoxidable AISI 316L.", "#27221f"),
-    serie("s300",  "Caudalímetro S300",  "20 kg/cm²",  "Teflon",      "316L / Hastelloy", "±0,3%",
-      "Presión nominal de 20 kg/cm², liner de Teflon y electrodos de 316L o Hastelloy. Precisión de ±0,3%.", "#27221f"),
-    serie("s600",  "Caudalímetro S600",  "40 kg/cm²",  "Teflon",      "316L / Titanio",   "±0,5%",
-      "Presión nominal de 40 kg/cm², liner de Teflon y electrodos de 316L o Titanio. Precisión de ±0,5%.", "#27221f"),
-    serie("s900",  "Caudalímetro S900",  "60 kg/cm²",  "Teflon",      "Titanio",          "±0,5%",
-      "Presión nominal de 60 kg/cm², liner de Teflon y electrodos de Titanio. Precisión de ±0,5%.", "#27221f"),
-    serie("s1500", "Caudalímetro S1500", "100 kg/cm²", "Teflon",      "Tantalio",         "±0,5%",
-      "Para las presiones más altas de la línea: 100 kg/cm². Liner de Teflon y electrodos de Tantalio. Precisión de ±0,5%.", "#27221f"),
+    serie("s150",  "Caudalímetro S150",  "10 kg/cm²",  "PU / teflón", "AISI 316L",        "±0,25%",
+      "La serie de mayor precisión de la línea: ±0,25%. Presión nominal de 10 kg/cm², liner de PU o teflón y electrodos de acero inoxidable AISI 316L.", "#27221f"),
+    serie("s300",  "Caudalímetro S300",  "20 kg/cm²",  "Teflón",      "316L / Hastelloy", "±0,3%",
+      "Presión nominal de 20 kg/cm², liner de teflón y electrodos de 316L o Hastelloy. Precisión de ±0,3%.", "#27221f"),
+    serie("s600",  "Caudalímetro S600",  "40 kg/cm²",  "Teflón",      "316L / titanio",   "±0,5%",
+      "Presión nominal de 40 kg/cm², liner de teflón y electrodos de 316L o titanio. Precisión de ±0,5%.", "#27221f"),
+    serie("s900",  "Caudalímetro S900",  "60 kg/cm²",  "Teflón",      "Titanio",          "±0,5%",
+      "Presión nominal de 60 kg/cm², liner de teflón y electrodos de titanio. Precisión de ±0,5%.", "#27221f"),
+    serie("s1500", "Caudalímetro S1500", "100 kg/cm²", "Teflón",      "Tantalio",         "±0,5%",
+      "Para las presiones más altas de la línea: 100 kg/cm². Liner de teflón y electrodos de tantalio. Precisión de ±0,5%.", "#27221f"),
 
     {
       // REVISAR (B13): Equipos de riego sin datos técnicos ni foto propia.

@@ -2,8 +2,7 @@
    SEIKER — DATOS DE LA EMPRESA
    Teléfono, email, dirección y redes se cambian acá y se
    actualizan en todo el sitio (encabezado, pie y contacto).
-   ⚠ Los valores marcados PENDIENTE vienen de la web anterior
-     y hay que confirmarlos antes de publicar.
+   ⚠ Lo marcado REVISAR falta o hay que confirmarlo.
    ============================================================ */
 (function () {
   "use strict";
@@ -27,7 +26,7 @@
        a través de FormSubmit (formsubmit.co), sin servidor propio ni cuenta.
        La primera vez llega a esa casilla un mail de FormSubmit con el botón
        "Activate Form": hay que abrirlo una sola vez. Vacío ("") = el formulario
-       abre el programa de correo del visitante con la consulta ya escrita. */
+       muestra el mail y un enlace que abre el correo del visitante con la consulta ya escrita. */
     formulario: "formsubmit",
     /* Código que FormSubmit mandó en el mail de activación para no mostrar el mail
        en el código de la página (frena el spam). Vacío = se usa contacto.email. */
@@ -43,8 +42,8 @@
 
     /* Cifras de la franja oscura: [número, unidad, texto]. El "+" va solo si es "más de". */
     cifras: [
-      // REVISAR: en la web hay 6 productos de nutrición y coadyuvantes (5 + 1); ¿cuenta otros que no están publicados?
-      ["+10", "productos", "de nutrición y coadyuvantes"],
+      // Hoy son 12 en la web: 6 fertilizantes, 5 de nutrición y 1 coadyuvante
+      ["+10", "productos", "entre fertilizantes, nutrición y coadyuvantes"],
       // REVISAR: el horario es de lunes a viernes 8 a 18 h; propuesta: "24 h hábiles" (no aplicado)
       ["24", "h", "de respuesta técnica"],
       ["5", "años", "de garantía en caudalímetros"]

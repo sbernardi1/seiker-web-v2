@@ -226,7 +226,7 @@
         '<div class="ft-grid">' +
           '<div class="ft-brand">' +
             '<img src="assets/img/logo-seiker-blanco.webp" alt="Seiker" width="1047" height="238" />' +
-            "<p>Fertilizantes, nutrición, coadyuvantes y agroprecisión para el agro y la industria argentina.</p>" +
+            "<p>Fertilizantes, nutrición, coadyuvantes y agroprecisión para el agro y la industria de la Argentina.</p>" +
             (redes ? '<div class="ft-redes">' + redes + "</div>" : "") +
           "</div>" +
           cols +
@@ -937,7 +937,8 @@
     /* Datos clave del encabezado */
     var datos = [];
     if (p.dosis) datos.push(["Dosis", p.dosis]);
-    if (cu.length) datos.push(["Cultivos", cu.length > 6 ? cu.slice(0, 5).join(", ") + " y " + (cu.length - 5) + " más" : cu.join(", ")]);
+    if (p.cultivosTexto || cu.length) datos.push(["Cultivos", p.cultivosTexto ||
+      (cu.length > 6 ? cu.slice(0, 5).join(", ") + " y " + (cu.length - 5) + " más" : cu.join(", "))]);
     if (ap.length) datos.push(["Aplicación", ap.join(" · ")]);
     if (p.presentacion) datos.push(["Presentación", p.presentacion]);
     if ((p.mide || []).length) datos.push(["Mide", p.mide.join(" · ")]);
