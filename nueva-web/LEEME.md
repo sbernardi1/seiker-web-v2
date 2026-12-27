@@ -145,15 +145,17 @@ legal de la empresa antes de publicar.
 
 Cada consulta llega directo a la casilla de `contacto.email` (hoy `info@seikeragro.com`) a
 través de un servicio externo, sin servidor propio. "Responder" va directo al visitante.
-El servicio se elige en `assets/js/config.js`:
+El servicio se elige en `assets/js/config.js` (hoy, Web3Forms):
 
 | `formulario` | Servicio | `formularioClave` (es pública, no una contraseña) |
 |---|---|---|
 | `"web3forms"` | [Web3Forms](https://web3forms.com): gratis hasta 250 consultas por mes | La "Access Key" que llega por mail al pedirla con la casilla de consultas |
-| `"formsubmit"` | [FormSubmit](https://formsubmit.co): gratis, pero en diciembre de 2026 fallaba y tardaba hasta 99 segundos | El código del mail de activación ("Activate Form") |
+| `"formsubmit"` | [FormSubmit](https://formsubmit.co): gratis, pero en diciembre de 2026 fallaba y tardaba hasta 99 segundos | El código del mail de activación ("Activate Form"). El de esta casilla es `8c3643286cf116931a93379e3529ba81` |
 | `""` | Ninguno: se muestra el mail y un enlace que abre el correo del visitante | — |
 
-- **Al cambiar de servicio**, cambiá también su nombre en `privacidad.html`.
+- **Web3Forms guarda una copia** de cada consulta durante 3 años. En su panel
+  (<https://app.web3forms.com>) se puede bajar ese plazo hasta 7 días.
+- **Al cambiar de servicio o de plazo**, revisá `privacidad.html`: dice cuál es y qué guarda.
 - **Si el envío demora** más de 10 segundos, el visitante ve un aviso y la web sigue
   esperando. **Si falla** (sin conexión, servicio caído, sin activar o sin respuesta en 2
   minutos), ve un aviso con el mail y un enlace que abre su correo con la consulta ya escrita.
@@ -164,5 +166,5 @@ El servicio se elige en `assets/js/config.js`:
 
 ## Después de cambiar algo
 
-Si el hosting muestra la versión vieja, cambiá el número `?v=20261231` de los
+Si el hosting muestra la versión vieja, cambiá el número `?v=20270101` de los
 `<script>` y del `<link>` de estilos en las páginas (por ejemplo, a la fecha del día).

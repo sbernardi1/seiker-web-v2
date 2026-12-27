@@ -27,8 +27,8 @@
        "formsubmit" = formsubmit.co. En formularioClave va el código del mail de activación.
        ""           = se muestra el mail y un enlace que abre el correo con la consulta ya escrita.
        Las dos claves son públicas: identifican la casilla sin mostrarla (ver LEEME). */
-    formulario: "formsubmit",
-    formularioClave: "8c3643286cf116931a93379e3529ba81",
+    formulario: "web3forms",
+    formularioClave: "89addc56-95dc-4be5-9609-93411096c479",
 
     /* Dejar la URL vacía oculta el ícono. REVISAR: faltan las cuentas reales. */
     redes: {
