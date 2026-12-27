@@ -1211,7 +1211,7 @@
       if (String(ev.blockedURI || "").indexOf("formsubmit") >= 0) bloqueado = true;
     });
     var btn = $("#f-enviar"), btnTxt = btn ? $("span", btn) : null;
-    var avisos = { ok: $("#f-ok"), error: $("#f-error"), previa: $("#f-previa") };
+    var avisos = { ok: $("#f-ok"), error: $("#f-error"), previa: $("#f-previa"), demora: $("#f-demora") };
     function aviso(cual) {
       Object.keys(avisos).forEach(function (k) { if (avisos[k]) avisos[k].hidden = k !== cual; });
       if (avisos[cual]) avisos[cual].scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "nearest" });
@@ -1257,9 +1257,12 @@
 
       if (!servicio || !window.fetch) { aviso("error"); return; }   // sin servicio: aviso con el mail
       enviando(true);
-      /* Si el servicio no contesta en 30 segundos se corta y se ofrece el mail: nunca queda en "Enviando…" */
+      /* FormSubmit a veces tarda: a los 10 segundos se avisa y se sigue esperando; a los 90 se corta
+         y se ofrece el mail. Así nunca queda en "Enviando…" sin explicación. */
       var corte = window.AbortController ? new AbortController() : null;
-      var reloj = setTimeout(function () { if (corte) corte.abort(); }, 30000);
+      var demora = setTimeout(function () { aviso("demora"); }, 10000);
+      var limite = setTimeout(function () { if (corte) corte.abort(); }, 90000);
+      function llego() { clearTimeout(demora); clearTimeout(limite); }
       fetch("https://formsubmit.co/ajax/" + (CFG.formularioClave || c.email), {
         method: "POST",
         signal: corte ? corte.signal : undefined,
@@ -1286,10 +1289,10 @@
           return "error";
         }, function () { return "error"; });
       }).then(function (res) {
-        clearTimeout(reloj);
+        llego();
         if (res === "ok") { f.reset(); llenarProductos(); }
         aviso(res); enviando(false);
-      }, function () { clearTimeout(reloj); fallo(); });
+      }, function () { llego(); fallo(); });
     });
     f.addEventListener("input", function (e) {
       var g = e.target.closest(".fg");
