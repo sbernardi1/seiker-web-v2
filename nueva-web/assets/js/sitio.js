@@ -1166,8 +1166,8 @@
 
   /* ----------------------------------------------------------
      CONTACTO: completa línea y producto desde la URL y envía la
-     consulta directo a la casilla de contacto.email a través de
-     FormSubmit (ver SEIKER_CONFIG.formulario). Nunca abre solo el
+     consulta directo a la casilla de contacto.email a través del
+     servicio elegido en SEIKER_CONFIG.formulario. Nunca abre solo el
      programa de correo: si el envío falla, avisa y deja un enlace
      para escribir por mail. En la vista previa de claude.ai el envío
      está bloqueado y lo dice; nunca finge un envío.
@@ -1200,15 +1200,17 @@
     }
 
     var c = CFG.contacto || {};
-    /* Activado salvo que config.js diga formulario: "" */
-    var servicio = (CFG.formulario === undefined || CFG.formulario === "formsubmit") && c.email;
+    /* Dirección del servicio elegido en config.js. Vacía = el formulario ofrece escribir por mail */
+    var w3 = CFG.formulario === "web3forms", clave = CFG.formularioClave || "", servicio = "";
+    if (w3 && clave) servicio = "https://api.web3forms.com/submit";
+    if (CFG.formulario === "formsubmit") servicio = "https://formsubmit.co/ajax/" + (clave || c.email);
     /* La web publicada está en su dominio (seikerag / seikeragro) y no va dentro de un
        marco. Una vista previa (claude.ai, la app, un archivo abierto en la compu) no puede
        enviar: si el envío falla ahí, se avisa que es una vista previa. */
     var bloqueado = false, enMarco = false, publicada = /seiker/i.test(location.hostname);
     try { enMarco = window.self !== window.top; } catch (er) { enMarco = true; }
     document.addEventListener("securitypolicyviolation", function (ev) {
-      if (String(ev.blockedURI || "").indexOf("formsubmit") >= 0) bloqueado = true;
+      if (/formsubmit|web3forms/.test(ev.blockedURI || "")) bloqueado = true;
     });
     var btn = $("#f-enviar"), btnTxt = btn ? $("span", btn) : null;
     var avisos = { ok: $("#f-ok"), error: $("#f-error"), previa: $("#f-previa"), demora: $("#f-demora") };
@@ -1257,35 +1259,33 @@
 
       if (!servicio || !window.fetch) { aviso("error"); return; }   // sin servicio: aviso con el mail
       enviando(true);
-      /* FormSubmit a veces tarda (hubo envíos correctos de 99 segundos): a los 10 se avisa y se sigue
-         esperando; a los 2 minutos se corta y se ofrece el mail. Nunca queda en "Enviando…" sin explicación. */
+      /* El servicio puede tardar (con FormSubmit hubo envíos correctos de 99 segundos): a los 10 se avisa y se
+         sigue esperando; a los 2 minutos se corta y se ofrece el mail. Nunca queda en "Enviando…" sin explicación. */
       var corte = window.AbortController ? new AbortController() : null;
       var demora = setTimeout(function () { aviso("demora"); }, 10000);
       var limite = setTimeout(function () { if (corte) corte.abort(); }, 120000);
       function llego() { clearTimeout(demora); clearTimeout(limite); }
-      fetch("https://formsubmit.co/ajax/" + (CFG.formularioClave || c.email), {
+      /* Asunto y "Responder a", con los nombres que usa cada servicio; después, los datos del visitante */
+      var datos = w3 ? { access_key: clave, subject: asunto, from_name: "Web de Seiker", replyto: d("f-email") }
+        : { _subject: asunto, _template: "table", _captcha: "false", _replyto: d("f-email") };
+      datos["Nombre"] = d("f-nombre");
+      datos["Empresa / establecimiento"] = d("f-empresa") || "—";
+      datos["Teléfono"] = d("f-tel");
+      datos["Email"] = d("f-email");
+      datos["Localidad / provincia"] = d("f-loc") || "—";
+      datos["Línea de interés"] = li && li.value ? li.text : "—";
+      datos["Producto"] = pr ? pr.nombre : "—";
+      datos["Mensaje"] = d("f-msg") || "—";
+      fetch(servicio, {
         method: "POST",
         signal: corte ? corte.signal : undefined,
         headers: { "Content-Type": "application/json", "Accept": "application/json" },
-        body: JSON.stringify({
-          _subject: asunto,
-          _template: "table",
-          _captcha: "false",
-          _replyto: d("f-email"),
-          "Nombre": d("f-nombre"),
-          "Empresa / establecimiento": d("f-empresa") || "—",
-          "Teléfono": d("f-tel"),
-          "Email": d("f-email"),
-          "Localidad / provincia": d("f-loc") || "—",
-          "Línea de interés": li && li.value ? li.text : "—",
-          "Producto": pr ? pr.nombre : "—",
-          "Mensaje": d("f-msg") || "—"
-        })
+        body: JSON.stringify(datos)
       }).then(function (r) {
         return r.json().then(function (j) {
           if (r.ok && String(j.success) === "true") return "ok";
-          /* También pasa si FormSubmit está sin activar (ver LEEME): al visitante se le ofrece el mail */
-          if (window.console) console.warn("FormSubmit:", j.message);
+          /* También pasa si el servicio está sin activar (ver LEEME): al visitante se le ofrece el mail */
+          if (window.console) console.warn("Formulario:", j.message || j);
           return "error";
         }, function () { return "error"; });
       }).then(function (res) {

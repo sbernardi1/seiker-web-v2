@@ -22,14 +22,12 @@
       whatsapp: ""                                       // REVISAR: falta el número. Ej. "5493410000000" (sin + ni espacios)
     },
 
-    /* Formulario de contacto: "formsubmit" envía cada consulta directo a contacto.email
-       a través de FormSubmit (formsubmit.co), sin servidor propio ni cuenta.
-       La primera vez llega a esa casilla un mail de FormSubmit con el botón
-       "Activate Form": hay que abrirlo una sola vez. Vacío ("") = el formulario
-       muestra el mail y un enlace que abre el correo del visitante con la consulta ya escrita. */
+    /* Formulario de contacto: servicio que manda cada consulta a contacto.email, sin servidor propio.
+       "web3forms"  = web3forms.com. En formularioClave va la "Access Key" que mandan por mail.
+       "formsubmit" = formsubmit.co. En formularioClave va el código del mail de activación.
+       ""           = se muestra el mail y un enlace que abre el correo con la consulta ya escrita.
+       Las dos claves son públicas: identifican la casilla sin mostrarla (ver LEEME). */
     formulario: "formsubmit",
-    /* Código que FormSubmit mandó en el mail de activación para no mostrar el mail
-       en el código de la página (frena el spam). Vacío = se usa contacto.email. */
     formularioClave: "8c3643286cf116931a93379e3529ba81",
 
     /* Dejar la URL vacía oculta el ícono. REVISAR: faltan las cuentas reales. */

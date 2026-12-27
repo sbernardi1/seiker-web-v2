@@ -143,23 +143,26 @@ legal de la empresa antes de publicar.
 
 ## Formulario de contacto
 
-Cada consulta llega directo a la casilla de `contacto.email` (hoy `info@seikeragro.com`)
-a través de [FormSubmit](https://formsubmit.co), sin servidor propio ni cuenta. Se activa
-en `assets/js/config.js` con `formulario: "formsubmit"`.
+Cada consulta llega directo a la casilla de `contacto.email` (hoy `info@seikeragro.com`) a
+través de un servicio externo, sin servidor propio. "Responder" va directo al visitante.
+El servicio se elige en `assets/js/config.js`:
 
-- **Activación:** la primera consulta que se envíe desde la web publicada hace que llegue a
-  esa casilla un mail de FormSubmit con el botón "Activate Form". Hay que abrirlo una sola
-  vez; desde ahí las consultas llegan solas, con los datos en una tabla y "Responder" va
-  directo al visitante.
+| `formulario` | Servicio | `formularioClave` (es pública, no una contraseña) |
+|---|---|---|
+| `"web3forms"` | [Web3Forms](https://web3forms.com): gratis hasta 250 consultas por mes | La "Access Key" que llega por mail al pedirla con la casilla de consultas |
+| `"formsubmit"` | [FormSubmit](https://formsubmit.co): gratis, pero en diciembre de 2026 fallaba y tardaba hasta 99 segundos | El código del mail de activación ("Activate Form") |
+| `""` | Ninguno: se muestra el mail y un enlace que abre el correo del visitante | — |
+
+- **Al cambiar de servicio**, cambiá también su nombre en `privacidad.html`.
 - **Si el envío demora** más de 10 segundos, el visitante ve un aviso y la web sigue
   esperando. **Si falla** (sin conexión, servicio caído, sin activar o sin respuesta en 2
   minutos), ve un aviso con el mail y un enlace que abre su correo con la consulta ya escrita.
 - **Spam:** un campo oculto que las personas no ven frena a la mayoría de los robots, y
-  `formularioClave` (el código del mail de activación) evita mostrar el mail en el código.
+  `formularioClave` evita mostrar el mail en el código.
 - En la vista previa de claude.ai el envío no funciona (bloquea conexiones externas):
   hay que probarlo con la web ya publicada.
 
 ## Después de cambiar algo
 
-Si el hosting muestra la versión vieja, cambiá el número `?v=20261230` de los
+Si el hosting muestra la versión vieja, cambiá el número `?v=20261231` de los
 `<script>` y del `<link>` de estilos en las páginas (por ejemplo, a la fecha del día).
