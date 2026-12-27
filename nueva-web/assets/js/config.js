@@ -18,7 +18,7 @@
       direccion: "",                                     // REVISAR: falta la dirección real
       telefono: "",                                      // REVISAR: falta el teléfono real
       email: "info@seikeragro.com",                     // casilla de consultas: le llegan los formularios. REVISAR: confirmar dominio oficial
-      horario: "Lunes a viernes · 8:00 – 18:00 h",
+      horario: "Lunes a viernes, de 8:00 a 18:00 h",
       whatsapp: ""                                       // REVISAR: falta el número. Ej. "5493410000000" (sin + ni espacios)
     },
 

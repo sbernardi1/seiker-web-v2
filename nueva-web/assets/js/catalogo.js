@@ -135,7 +135,7 @@
       descripcion: [
         "Mide caudal, conductividad, nivel y presión con transmisión remota de datos. " +
         "El líquido conductivo atraviesa un campo magnético y genera una tensión proporcional " +
-        "a su velocidad (ley de Faraday): no hay piezas dentro del caño que se gasten o se traben."
+        "a su velocidad (ley de Faraday): no hay piezas móviles dentro del caño que se gasten o se traben."
       ],
       composicion: [
         ["Presión nominal", presion],
@@ -146,6 +146,7 @@
         ["Garantía", "5 años"]
       ],
       tituloComposicion: "Especificaciones técnicas",
+      enTarjeta: ["Precisión", "Protección", "Garantía"],   // los mismos tres en las cinco series; la presión ya va en la bajada
       mide: CAUDA_MIDE,
       beneficios: CAUDA_COMUN,
       usos: CAUDA_USOS,
@@ -259,7 +260,7 @@
         "NitroVio O+ combina nutrientes de origen orgánico con sales convencionales.",
         "Su bajo tamaño molecular le da alta eficiencia: se incorpora de inmediato al suelo y reduce la volatilización."
       ],
-      composicion: [["N equiv.", "21%"], ["P equiv.", "9,5%"], ["M.O.", "36%"]],
+      composicion: [["N equiv.", "21%", "Nitrógeno equivalente"], ["P equiv.", "9,5%", "Fósforo equivalente"], ["M.O.", "36%", "Materia orgánica"]],
       dosis: "Consultar según cultivo y análisis de suelo",
       cultivos: [],
       aplicacion: [],
@@ -419,15 +420,15 @@
           ["Frutales y hortícolas"],
           ["Frutales en general", "3–5 l/ha", "4 aplic./año: brotación, prefloración, poscuaje y poscosecha"],
           ["Olivo", "3–5 l/ha", "4 aplic./año: inicio de floración, crecimiento de fruto y poscosecha"],
-          ["Nogal (plantas jóvenes)", "350 ml/100 l agua", "3 aplicaciones c/15 días en etapas de máximo crecimiento"],
+          ["Nogal (plantas jóvenes)", "350 ml/100 l de agua", "3 aplicaciones c/15 días en etapas de máximo crecimiento"],
           ["Nogal (adultas)", "3–5 l/ha", "Yema hinchada, formación de racimos y/o correctivas"],
-          ["Hortalizas en general", "300 ml/100 l agua", "4 aplic. c/7 días, desde la primera aplicación de defensivos"],
-          ["Ajo · Cebolla", "300 ml/100 l agua", "4 aplic. c/7 días, desde la primera aplicación de defensivos"]
+          ["Hortalizas en general", "300 ml/100 l de agua", "4 aplic. c/7 días, desde la primera aplicación de defensivos"],
+          ["Ajo · Cebolla", "300 ml/100 l de agua", "4 aplic. c/7 días, desde la primera aplicación de defensivos"]
         ],
         pie: "Complemento, no sustituto, de la fertilización de base al suelo. Consultá a tu ingeniero agrónomo."
       }],
       notas: [
-        ["Preparación", "Orden de carga: 1 · agua, 2 · Starter More, 3 · agroquímicos + Oleo Plus. En fertirriego, diluir en no más del 50% del volumen final y aplicar en el último tercio del riego."],
+        ["Preparación", "Orden de carga: 1) agua, 2) Starter More, 3) agroquímicos + Oleo Plus. En fertirriego, diluir en no más del 50% del volumen final y aplicar en el último tercio del riego."],
         ["Importante", "Complementa, no reemplaza, la fertilización al suelo. Para mejor mojado, sumar un tensioactivo no iónico al 0,5–1%. No aplicar con calor extremo. No exceder las dosis. Probar compatibilidad antes de mezclar."]
       ],
       color: "#E8821E",
@@ -496,11 +497,11 @@
           ["Papa", "3 l/ha", "Cada 15 días durante el ciclo, según requerimiento"],
           ["Frutales y hortícolas"],
           ["Cítricos", "250–300 ml/100 l", "3 a 4 aplic./año, de brotación a fruto cuajado"],
-          ["Vid (vinificar y mesa)", "250–300 ml/100 l", "3 a 4 aplicaciones al año"],
+          ["Vid (para vinificar y de mesa)", "250–300 ml/100 l", "3 a 4 aplicaciones al año"],
           ["Pera · Manzana", "250–300 ml/100 l", "3 aplicaciones al año"],
           ["Ciruela · Cereza", "150–200 ml/100 l", "3 aplicaciones al año"],
           ["Durazno · Damasco", "250–300 ml/100 l", "3 aplicaciones al año"],
-          ["Olivo", "500 ml/100 l · 5 l/ha", "Jóvenes: quincenal desde plantación · Adultas: 3 aplic./año"],
+          ["Olivo", "500 ml/100 l · 5 l/ha", "Plantas jóvenes: cada 15 días, desde la plantación · Adultas: 3 aplic./año"],
           ["Ajo · Cebolla", "300–350 ml/100 l", "Cada 15 días desde estados vegetativos tempranos"],
           ["Tomate", "400–500 ml/100 l", "Cada 7–10 días durante todo el ciclo"],
           ["Melón · Sandía", "300–400 ml/100 l", "Cada 7–10 días desde estados vegetativos tempranos"]
@@ -508,7 +509,7 @@
         pie: "Antes de mezclar con otros productos, hacer una prueba de compatibilidad física. Consultá a tu ingeniero agrónomo."
       }],
       notas: [
-        ["Orden de carga", "1 · Agua, 2 · Nitron More, 3 · Agroquímicos + Oleo Plus."],
+        ["Orden de carga", ["Agua", "Nitron More", "Agroquímicos + Oleo Plus"]],
         ["Importante", "Complementa la fertilización al suelo. Hacer prueba de compatibilidad física antes de mezclar. No aplicar con calor extremo. No exceder las dosis."]
       ],
       color: "#E8821E",
@@ -563,7 +564,7 @@
         filas: [
           ["Extensivos y hortícolas"],
           ["Papa", "1,5–2 / 2–4 / 4–5 l/ha", "3 aplicaciones: tuberización plena / pleno llenado / 1 mes antes de madurez"],
-          ["Papa · Bs. As. Sur", "2–4 / 2–4 / 4–5 l/ha", "3 aplicaciones: pleno llenado / 10 días después / 1 mes antes de madurez"],
+          ["Papa (sur de Bs. As.)", "2–4 / 2–4 / 4–5 l/ha", "3 aplicaciones: pleno llenado / 10 días después / 1 mes antes de madurez"],
           ["Maní", "1–2 l/ha", "En R5"],
           ["Maíz", "1,5 l/ha", "En R3"],
           ["Cebolla (Cuyo)", "5 l/ha", "30 días antes de cosecha"],
@@ -668,7 +669,7 @@
         "Nitroplus M es un fertilizante de aplicación foliar con una combinación exclusiva de nitrógeno amínico y calcio.",
         "Alcanza el 100% de eficiencia en el uso del nitrógeno aplicado y elimina las pérdidas por volatilización y lixiviación."
       ],
-      composicion: [["N", "18%"], ["Ca", "7%"]],          // la vía foliar va en "aplicacion"
+      composicion: [["N", "18%", "Nitrógeno"], ["Ca", "7%", "Calcio"]],          // la vía foliar va en "aplicacion"
       dosis: "10 l/ha en trigo y cebada",
       cultivos: ["Trigo", "Cebada"],
       aplicacion: ["Foliar"],
@@ -702,7 +703,7 @@
       linea: "coadyuvantes",
       nombre: "Oleo Plus",
       bajada: "Aceite vegetal de soja",
-      tipo: "Coadyuvante · Insecticida / acaricida",
+      tipo: "Coadyuvante · Insecticida/acaricida",
       resumen: "Mejora la emulsión, la cobertura y la adherencia del caldo, y reduce las pérdidas por evaporación y volatilización.",
       descripcion: [
         "Oleo Plus es un coadyuvante a base de aceite vegetal de soja. Mejora la emulsión del caldo, reduce las pérdidas por evaporación y volatilización y, al actuar sobre la tensión superficial de la gota, mejora la cobertura y el mojado aun en hojas con mucha pilosidad o cera.",
@@ -718,7 +719,7 @@
       // Son los cultivos del uso como insecticida/acaricida (manzano y mandarina, tabla de abajo). Se escriben
       // como en el resto del catálogo (Manzana, Mandarina) para que el filtro del buscador no duplique opciones.
       cultivos: ["Manzana", "Mandarina"],
-      cultivosTexto: "Todos, como coadyuvante · Manzano y mandarina, como insecticida / acaricida",
+      cultivosTexto: "Todos, como coadyuvante · Manzano y mandarina, como insecticida/acaricida",
       aplicacion: ["Pulverización"],
       beneficios: [
         ["Mejor emulsión", "Mejora la emulsión del caldo de aplicación."],
@@ -754,14 +755,14 @@
         ],
         pie: "Dosis general: 0,5% v/v."
       }, {
-        titulo: "Dosis como insecticida / acaricida",
+        titulo: "Dosis como insecticida/acaricida",
         columnas: ["Cultivo", "Plaga", "Dosis", "Carencia"],
         colDosis: 2,                  // columna que se destaca como dosis (por defecto, la segunda)
         filas: [
-          ["Manzano", "Arañuela roja europea (Panonychus ulmi)", "0,5–1 l / 100 l de agua", "No tiene"],
-          ["Mandarina", "Cochinilla roja australiana (Aonidiella aurantii)", "0,5–1 l / 100 l de agua", "No tiene"]
+          ["Manzano", "Arañuela roja europea (_Panonychus ulmi_)", "0,5–1 l/100 l de agua", "No tiene"],
+          ["Mandarina", "Cochinilla roja australiana (_Aonidiella aurantii_)", "0,5–1 l/100 l de agua", "No tiene"]
         ],
-        pie: "Caldo: 7–8 l por planta con pistola, según edad y tamaño, o 5–10 l por planta con turboatomizador, hasta punto de goteo. Cochinillas: comenzar con las formas jóvenes (fines de septiembre a principios de noviembre), antes de prefloración o después de la caída de pétalos, con 1 o 2 aplicaciones separadas 20 días. Al eliminar las cochinillas desaparecen también la fumagina y las hormigas."
+        pie: "Caldo: 7–8 l por planta con pistola, según edad y tamaño, o 5–10 l por planta con turboatomizador, hasta punto de goteo. Cochinillas: comenzar con las formas jóvenes (fines de septiembre a principios de noviembre), antes de prefloración o después de la caída de pétalos, con 1 o 2 aplicaciones separadas por 20 días. Al eliminar las cochinillas desaparecen también la fumagina y las hormigas."
       }],
       notas: [
         ["Con plaguicida líquido", ["Hacer una premezcla de Oleo Plus (0,3–0,5%) con el plaguicida y mezclar bien.", "Llenar el tanque del pulverizador con agua.", "Agregar la premezcla con el agitador en marcha.", "Mantener la agitación durante toda la pulverización."]],

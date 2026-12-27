@@ -29,6 +29,12 @@
     var ejeY = 190, planoX = 430, ELIPSE = 50;
     function radio() { return 50 + (DN / 300) * 38; }
 
+    /* En el celular el dibujo se achica: las letras crecen en la misma medida para que se lean */
+    var f = 1;
+    function medir() { f = Math.max(1, Math.min(2.2, 750 / (cv.clientWidth || 750))); }
+    medir();
+    window.addEventListener("resize", function () { medir(); if (quieto) dibujar(); });
+
     /* Perfil parabólico: en el centro el líquido va más rápido que contra la pared */
     var parts = [];
     for (var i = 0; i < 300; i++) parts.push({ x: Math.random() * W, t: Math.random() * 2 - 1, r: 1 + Math.random() * 1.8 });
@@ -98,7 +104,7 @@
           cx.beginPath(); cx.moveTo(sx, top + 3); cx.lineTo(sx + 9, top + alto - 3); cx.stroke();
         }
       });
-      cx.font = '600 12px Roboto, sans-serif';
+      cx.font = "600 " + 12 * f + "px Roboto, sans-serif";
       cx.fillStyle = "#825F28"; cx.textAlign = "center";
       cx.fillText("BOBINAS · CAMPO MAGNÉTICO B", planoX, ejeY - R - pared - 52);
 
@@ -109,7 +115,7 @@
       cx.setLineDash([]);
 
       /* Electrodos */
-      var senal = Math.min(mV() / 6, 1);
+      var senal = Math.min(mV() / 6, 1), fe = Math.min(f, 1.6);
       [-1, 1].forEach(function (lado) {
         var ex = planoX + lado * ELIPSE;
         if (senal > .02) {
@@ -119,11 +125,11 @@
           cx.fillStyle = hal;
           cx.beginPath(); cx.arc(ex, ejeY, 12 + senal * 21, 0, Math.PI * 2); cx.fill();
         }
-        cx.beginPath(); cx.arc(ex, ejeY, 8.5, 0, Math.PI * 2);
+        cx.beginPath(); cx.arc(ex, ejeY, 8.5 * fe, 0, Math.PI * 2);
         cx.fillStyle = "#ffffff"; cx.fill();
         cx.strokeStyle = V("--prim"); cx.lineWidth = 2; cx.stroke();
         cx.fillStyle = V("--prim");
-        cx.font = '700 12px Roboto, sans-serif';
+        cx.font = "700 " + 12 * fe + "px Roboto, sans-serif";
         cx.textAlign = "center"; cx.textBaseline = "middle";
         cx.fillText(lado === 1 ? "+" : "−", ex, ejeY + .5);
         cx.textBaseline = "alphabetic";
@@ -136,17 +142,17 @@
       cx.lineTo(planoX + ELIPSE + 26, ejeY);
       cx.lineTo(planoX + ELIPSE + 26, ejeY + R + 38);
       cx.lineTo(W - 112, ejeY + R + 38);
-      cx.lineTo(W - 112, ejeY + R + 64);
+      cx.lineTo(W - 112, ejeY + R + 50 + 14 * f);
       cx.stroke();
-      cx.font = '600 14px "IBM Plex Mono", monospace';
+      cx.font = "600 " + 14 * f + 'px "IBM Plex Mono", monospace';
       cx.fillStyle = V("--prim");
       cx.textAlign = "right";
-      cx.fillText(num(mV(), 2) + " mV", W - 122, ejeY + R + 62);
+      cx.fillText(num(mV(), 2) + " mV", W - 122, ejeY + R + 48 + 14 * f);
 
       cx.textAlign = "center";
-      cx.font = '600 12px Roboto, sans-serif';
+      cx.font = "600 " + 12 * f + "px Roboto, sans-serif";
       cx.fillStyle = "#5f6461";
-      cx.fillText("ELECTRODOS", planoX, ejeY + R + pared + 58);
+      cx.fillText("ELECTRODOS", planoX, ejeY + R + pared + 46 + 12 * f);
       cx.textAlign = "left";
       cx.fillStyle = V("--acento");
       cx.fillText("FLUJO  →", 20, ejeY - R - pared - 18);

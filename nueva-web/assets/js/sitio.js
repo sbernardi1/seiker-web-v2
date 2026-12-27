@@ -76,6 +76,28 @@
     });
   }
   function nombreHTML(p) { return marca(esc(p.nombre)); }
+  /* Nombre dentro de una oración: "de NitroSol", "del caudalímetro S150", "sobre el caudalímetro S150" */
+  function enOracion(prep, p) {
+    if (p.linea !== "caudalimetros") return prep + " " + p.nombre;
+    return (prep === "de" ? "del " : prep + " el ") + p.nombre.charAt(0).toLowerCase() + p.nombre.slice(1);
+  }
+  /* "Trigo, cebada y maíz". Con más de 6 cultivos: los 5 primeros y cuántos faltan */
+  function listaCultivos(cu) {
+    var t = cu.map(function (c, i) { return i ? c.charAt(0).toLowerCase() + c.slice(1) : c; });
+    if (t.length > 6) return t.slice(0, 5).join(", ") + " y\u00a0" + (t.length - 5) + "\u00a0más";
+    return t.length > 1 ? t.slice(0, -1).join(", ") + " y " + t[t.length - 1] : t.join("");
+  }
+  /* Texto corrido: el número no se separa de su unidad, un rango ("0,3–0,5%") no se parte
+     y lo que va _entre guiones bajos_ sale en cursiva */
+  function txt(s) {
+    return esc(s)
+      .replace(/(\d) (?=(?:kg|mg|g|ml|l|cm|mm|m|h|años|días|mes|meses)(?![a-záéíóúñ]))/g, "$1&nbsp;")
+      .replace(/(&lt;|≈|AISI) (?=\d)/g, "$1&nbsp;")
+      .replace(/(\d\)|Bs\.) (?=\S)/g, "$1&nbsp;")
+      .replace(/(^|[ (])([A-Z][a-z]?) (?=\d)/g, "$1$2&nbsp;")
+      .replace(/\d+(?:,\d+)?–\d+(?:,\d+)?%?/g, '<span class="nb">$&</span>')
+      .replace(/_([^_]+)_/g, "<i>$1</i>");
+  }
   function deLinea(id) { return CAT.productos.filter(function (p) { return p.linea === id; }); }
   function urlProducto(p) { return "producto.html?id=" + encodeURIComponent(p.id); }
   function urlLinea(l) { return l.pagina || ("linea.html?id=" + encodeURIComponent(l.id)); }
@@ -552,8 +574,10 @@
      ---------------------------------------------------------- */
   function tarjeta(p) {
     var l = linea(p.linea) || {};
-    /* Hasta 3 datos cortos: los largos ("316L / Hastelloy") no entran en la tarjeta */
-    var datos = (p.composicion || []).filter(function (c) { return String(c[1]).length <= 9; }).slice(0, 3).map(function (c) {
+    /* Hasta 3 datos: los que nombra "enTarjeta" o, si no está, los primeros que sean cortos */
+    var datos = (p.composicion || []).filter(function (c) {
+      return p.enTarjeta ? p.enTarjeta.indexOf(c[0]) !== -1 : String(c[1]).length <= 9;
+    }).slice(0, 3).map(function (c) {
       return "<span><b>" + esc(c[1]) + "</b>" + esc(c[0]) + "</span>";
     }).join("");
     return '' +
@@ -564,7 +588,7 @@
             '<span class="tag">' + esc(l.corto || p.tipo) + "</span>" +
             "<h3>" + nombreHTML(p) + "</h3>" +
             '<p class="pcard-sub">' + esc(p.bajada) + "</p>" +
-            '<p class="pcard-t">' + esc(p.resumen) + "</p>" +
+            '<p class="pcard-t">' + txt(p.resumen) + "</p>" +
             (datos ? '<div class="pcard-d">' + datos + "</div>" : "") +
             '<span class="lnk">Ver producto' + ico("flecha") + "</span>" +
           "</div>" +
@@ -645,16 +669,16 @@
       } else {
         cols = ["Producto", "Composición", "Dosis", "Cultivos"];
         filas = lista.map(function (p) {
-          var cu = p.cultivos || [];
-          return [p, (p.composicion || []).map(function (c) { return c[0] + " " + c[1]; }).join(" · "),
-            p.dosis || "—", cu.length > 5 ? cu.slice(0, 5).join(", ") + " y " + (cu.length - 5) + " más" : (cu.join(", ") || "Consultar")];
+          /* Cada dato va entero en su renglón ("pH 6,5 ·"): espacios que no cortan */
+          return [p, (p.composicion || []).map(function (c) { return (c[0] + " " + c[1]).replace(/ /g, "\u00a0"); }).join("\u00a0· "),
+            p.dosis || "—", listaCultivos(p.cultivos || []) || "Consultar"];
         });
       }
       box.innerHTML = '<table class="tbl' + (iguales ? " tbl--series" : "") + '"><caption class="sr-only">Comparativa de la línea</caption><thead><tr>' +
         cols.map(function (c) { return '<th scope="col">' + esc(c) + "</th>"; }).join("") + "</tr></thead><tbody>" +
         filas.map(function (f) {
           return '<tr><td><a href="' + urlProducto(f[0]) + '">' + nombreHTML(f[0]) + "</a></td>" +
-            f.slice(1).map(function (v) { return "<td>" + esc(v) + "</td>"; }).join("") + "</tr>";
+            f.slice(1).map(function (v) { return "<td>" + txt(v) + "</td>"; }).join("") + "</tr>";
         }).join("") + "</tbody></table>";
     });
   }
@@ -756,7 +780,8 @@
   function initBuscador() {
     var root = $("#finder");
     if (!root) return;
-    var estado = { q: param("q"), linea: param("linea"), cultivos: param("cultivo") ? [param("cultivo")] : [], aplic: [] };
+    function varios(k) { var v = param(k); return v ? v.split(",") : []; }   // ?cultivo=Maíz,Trigo
+    var estado = { q: param("q"), linea: param("linea"), cultivos: varios("cultivo"), aplic: varios("aplicacion") };
 
     function unicos(campo) {
       var s = {};
@@ -793,7 +818,7 @@
 
     function sincronizarControles() {
       $$(".fl-g--corto", root).forEach(function (g) {
-        if ($$(".ck input", g).slice(8).some(function (c) { return estado.cultivos.indexOf(c.value) >= 0; })) {
+        if ($$(".ck input", g).slice(8).some(function (c) { return estado.cultivos.concat(estado.aplic).indexOf(c.value) >= 0; })) {
           g.classList.remove("fl-g--corto");
           var b = $("[data-mas]", g);
           if (b) { b.textContent = "Ver menos"; b.setAttribute("aria-expanded", "true"); }
@@ -840,7 +865,8 @@
       /* La URL refleja el filtro: se puede compartir o volver atrás */
       var u = [];
       if (estado.linea) u.push("linea=" + encodeURIComponent(estado.linea));
-      if (estado.cultivos.length === 1) u.push("cultivo=" + encodeURIComponent(estado.cultivos[0]));
+      if (estado.cultivos.length) u.push("cultivo=" + estado.cultivos.map(encodeURIComponent).join(","));
+      if (estado.aplic.length) u.push("aplicacion=" + estado.aplic.map(encodeURIComponent).join(","));
       if (estado.q) u.push("q=" + encodeURIComponent(estado.q));
       try { history.replaceState(null, "", location.pathname + (u.length ? "?" + u.join("&") : "")); } catch (e) {}
 
@@ -937,9 +963,8 @@
     /* Datos clave del encabezado */
     var datos = [];
     if (p.dosis) datos.push(["Dosis", p.dosis]);
-    if (p.cultivosTexto || cu.length) datos.push(["Cultivos", p.cultivosTexto ||
-      (cu.length > 6 ? cu.slice(0, 5).join(", ") + " y " + (cu.length - 5) + " más" : cu.join(", "))]);
-    if (ap.length) datos.push(["Aplicación", ap.join(" · ")]);
+    if (p.cultivosTexto || cu.length) datos.push(["Cultivos", p.cultivosTexto || listaCultivos(cu)]);
+    if (ap.length) datos.push(["Aplicación", ap.map(function (a) { return a.replace(/ /g, "\u00a0"); }).join(" · ")]);
     if (p.presentacion) datos.push(["Presentación", p.presentacion]);
     if ((p.mide || []).length) datos.push(["Mide", p.mide.join(" · ")]);
 
@@ -949,13 +974,13 @@
     secciones.push(["descripcion", "Descripción",
       (benPares
         ? '<div class="pd-desc"><p class="eyebrow">Descripción</p><h2 class="h2">' + nombreHTML(p) + "</h2>" +
-            (p.descripcion || [p.resumen]).map(function (t) { return "<p>" + esc(t) + "</p>"; }).join("") + "</div>" +
+            (p.descripcion || [p.resumen]).map(function (t) { return "<p>" + txt(t) + "</p>"; }).join("") + "</div>" +
           '<h3 class="h4 pd-ben-t">' + esc(p.tituloBeneficios || "Beneficios") + "</h3>" +
           '<div class="ben-grid' + (ben.length % 4 === 0 ? " ben-grid--4" : "") + '">' + ben.map(function (b) {
-            return '<div class="ben">' + ico("check") + (b[0] ? "<h3>" + esc(b[0]) + "</h3>" : "") + "<p>" + esc(b[1]) + "</p></div>";
+            return '<div class="ben">' + ico("check") + (b[0] ? "<h3>" + esc(b[0]) + "</h3>" : "") + "<p>" + txt(b[1]) + "</p></div>";
           }).join("") + "</div>"
         : '<div class="pd-cols"><div><p class="eyebrow">Descripción</p><h2 class="h2">' + nombreHTML(p) + "</h2>" +
-            (p.descripcion || [p.resumen]).map(function (t) { return "<p>" + esc(t) + "</p>"; }).join("") + "</div>" +
+            (p.descripcion || [p.resumen]).map(function (t) { return "<p>" + txt(t) + "</p>"; }).join("") + "</div>" +
           (ben.length ? '<aside class="pd-ben"><h3>' + esc(p.tituloBeneficios || "Beneficios y características") + "</h3><ul>" +
             ben.map(function (b) { return "<li>" + ico("check") + "<span>" + esc(b) + "</span></li>"; }).join("") +
           "</ul></aside>" : "") + "</div>")]);
@@ -968,7 +993,7 @@
           (c[2] ? '<span class="spec-d">' + esc(c[2]) + "</span>" : "") + "</div>";
       }).join("") + "</div>" +
       (props.length ? '<dl class="props">' + props.map(function (x) {
-        return "<div><dt>" + esc(x[0]) + "</dt><dd>" + esc(x[1]) + "</dd></div>";
+        return "<div><dt>" + esc(x[0]) + "</dt><dd>" + txt(x[1]) + "</dd></div>";
       }).join("") + "</dl>" : "") + htmlFormulaciones(p.formulaciones)]);
 
     var ca = p.comoActua;
@@ -994,11 +1019,11 @@
               if (f.length === 1) return '<tr class="tbl-grupo"><th colspan="' + n + '" scope="colgroup">' + esc(f[0]) + "</th></tr>";
               /* data-label: en el celular cada fila se apila como ficha y muestra el nombre de la columna */
               return "<tr>" + f.map(function (v, k) {
-                if (!k) return '<th scope="row">' + esc(v) + "</th>";
-                return '<td data-label="' + esc(g.columnas[k] || "") + '"' + (k === (g.colDosis == null ? 1 : g.colDosis) ? ' class="c-dosis"' : "") + ">" + esc(v) + "</td>";
+                if (!k) return '<th scope="row">' + txt(v) + "</th>";
+                return '<td data-label="' + esc(g.columnas[k] || "") + '"' + (k === (g.colDosis == null ? 1 : g.colDosis) ? ' class="c-dosis"' : v === "—" ? ' class="vacio"' : "") + ">" + txt(v) + "</td>";
               }).join("") + "</tr>";
             }).join("") + "</tbody></table></div>" +
-            (g.pie ? '<p class="nota guia-pie">' + esc(g.pie) + "</p>" : "");
+            (g.pie ? '<p class="nota guia-pie">' + txt(g.pie) + "</p>" : "");
         }).join("");
         if (cu.length || ap.length) html += '<div class="pd-chips">' +
           (cu.length ? '<div><h3 class="h4">Cultivos</h3><div class="chips">' + cu.map(function (c) {
@@ -1019,8 +1044,8 @@
       }
       if (notas.length) html += '<div class="notas">' + notas.map(function (nt) {
         var cuerpo = Array.isArray(nt[1])
-          ? "<ol>" + nt[1].map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ol>"
-          : "<p>" + esc(nt[1]) + "</p>";
+          ? "<ol>" + nt[1].map(function (x) { return "<li>" + txt(x) + "</li>"; }).join("") + "</ol>"
+          : "<p>" + txt(nt[1]) + "</p>";
         return '<div class="nota-b' + (nt[2] === "alerta" ? " nota-b--alerta" : "") + '"><h3>' + esc(nt[0]) + "</h3>" + cuerpo + "</div>";
       }).join("") + "</div>";
       secciones.push(["dosis", guia.length ? "Guía de aplicación" : "Dosis y cultivos", html]);
@@ -1039,7 +1064,7 @@
           "<span><b>" + esc(d.nombre) + "</b><small>PDF · abrir o descargar</small></span>" + ico("flecha") + "</a>";
       }).join("") : "") +
       '<a class="doc" href="' + cotizar + "&doc=" + (docs.length || p.enPreparacion ? "info" : "ficha") + '">' + ico("mail") +
-        "<span><b>" + (docs.length ? "Pedir más información" : (p.enPreparacion ? "Pedir información de " : "Ficha técnica de ") + esc(p.nombre)) + "</b>" +
+        "<span><b>" + (docs.length ? "Pedir más información" : (p.enPreparacion ? "Pedir información " : "Ficha técnica ") + esc(enOracion("de", p))) + "</b>" +
         "<small>" + (p.enPreparacion ? "Te respondemos por email" : "Te la enviamos por email") + "</small></span>" + ico("flecha") + "</a></div>"]);
 
     var relacionados = relacionadosDe(p);
@@ -1058,7 +1083,7 @@
           '<span class="tag">' + esc(p.tipo) + "</span>" +
           "<h1>" + nombreHTML(p) + "</h1>" +
           '<p class="pd-sub">' + esc(p.bajada) + "</p>" +
-          '<p class="lead">' + esc(p.resumen) + "</p>" +
+          '<p class="lead">' + txt(p.resumen) + "</p>" +
           (datos.length ? '<dl class="pd-datos">' + datos.map(function (d) {
             return "<div><dt>" + esc(d[0]) + "</dt><dd>" + esc(d[1]) + "</dd></div>";
           }).join("") + "</dl>" : "") +
@@ -1170,8 +1195,8 @@
     if (pre) {
       sl.value = pre.linea; llenarProductos(); sp.value = pre.id;
       var m = $("#f-msg"), pedido = param("doc");
-      if (m && !m.value) m.value = "Hola, quisiera " + (pedido === "ficha" ? "recibir la ficha técnica de "
-        : pedido === "info" ? "recibir información sobre " : "una cotización de ") + pre.nombre + ".";
+      if (m && !m.value) m.value = "Hola, quisiera " + (pedido === "ficha" ? "recibir la ficha técnica " + enOracion("de", pre)
+        : pedido === "info" ? "recibir información " + enOracion("sobre", pre) : "una cotización " + enOracion("de", pre)) + ".";
     }
 
     var c = CFG.contacto || {};
