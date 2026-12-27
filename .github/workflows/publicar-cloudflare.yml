@@ -6,7 +6,7 @@ name: Publicar en Cloudflare Pages
 on:
   push:
     branches: [claude/quirky-ride-3er5lc]
-    paths: ["nueva-web/**", ".github/workflows/publicar-cloudflare.yml"]
+    paths: ["nueva-web/**", ".github/workflows/publicar-cloudflare.yml", ".github/limpiar-comentarios.py"]
   workflow_dispatch:
 
 concurrency:
@@ -31,8 +31,11 @@ jobs:
             echo "hay=si" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Sacar archivos internos
-        run: rm -f nueva-web/LEEME.md
+      - name: Sacar archivos y comentarios internos
+        run: |
+          rm -f nueva-web/LEEME.md
+          python3 .github/limpiar-comentarios.py nueva-web
+          for f in nueva-web/assets/js/*.js; do node --check "$f"; done
 
       - name: Publicar
         if: steps.clave.outputs.hay == 'si'
